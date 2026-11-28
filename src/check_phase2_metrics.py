@@ -115,11 +115,12 @@ def less_popular_set(catalogue: pd.DataFrame) -> tuple[set[int], str]:
     movie = catalogue["movieId"].to_numpy()
     count = catalogue["pre_2017_rating_count"].to_numpy()
     order = np.lexsort((movie, -count))  # count descending, then movieId ascending
-    boundary = count[order[n_popular - 1]]
-    tied_across = int((count == boundary).sum())
+    last_in, first_out = count[order[n_popular - 1]], count[order[n_popular]]
+    # A tie matters only if equal counts fall on both sides of the cut.
     note = (
-        f"boundary count {boundary}; {tied_across} movie(s) share it"
-        + (" (tie-break by movieId applies)" if tied_across > 1 else " (no tie at boundary)")
+        f"last popular count {last_in}, next count {first_out}; "
+        + ("tie split by the cut, so ascending movieId decides membership"
+           if last_in == first_out else "no tie split")
     )
     return set(movie[order[n_popular:]].tolist()), note
 

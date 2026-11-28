@@ -1,0 +1,71 @@
+{
+  "bootstrap_means_sha256": "cc15a27e25d4e028a678f36f0e13ff880a9cb9a421282d03c7b286a9b65a808d",
+  "evaluated_users": 4535,
+  "input_sha256": {
+    "RUN_STATUS.json": "64ae194304fd1943c3082201507b0be7735a9e722b536938aa73ca673a9bb24b",
+    "fallback_counts.json": "06b9d579dd9cd90f6f4c5431b67893948f1e7c718e27fae6d660f833a66f7ce5",
+    "per_user_metrics.csv": "a699c3c5335732a3004f7f4d5860944ccab044e63b284eceb6d255e24a141ca8",
+    "rating_metrics.csv": "cb831fcb8d49bd9101489a93e020ab5a0c78da9787eef15e285e405856ae5a38",
+    "rating_pairs.csv.gz": "f5c88e07400933a4758b33e0dd67e523cf224caa19fc9c5f497fa58fd1cf4082",
+    "run_record.json": "e6949ca2b32cb2d0ce239c4be7352d97d5dd793ecb7d21f00546d83a249d769b",
+    "runtime.json": "d601c427789ed296380ff3bfd636a387e02488198c0160a6d2dc31f637789958",
+    "summary_metrics.csv": "6d2dbef393cd52efb80e77e86d3757ac0e857ba89d34c7a3492b68a77c4058bf",
+    "test_positives.csv": "16fb4f2751efcd29232082954e6acd3331526bfbdbe0683ad65b3632623f2f3a",
+    "top10_bias.csv": "2f0cfada995c11bd8d2763d8a3b471bbb00f9af7c5c5e9272660776c05861ab9",
+    "top10_hybrid.csv": "1cd592c58fe84b6527993d31f7e8c917d133a008722c16cd7daaeee7ba517574",
+    "top10_item_cf.csv": "f19659a2e8011816658b39bc48b608bf1774e618f45294cf30c816168add3e3f",
+    "top10_matrix_factorization.csv": "7c5591c050ab2ef28f669d8db88b313b7d24c4df63414c07a1edb6f2bf18708f",
+    "top10_popularity.csv": "f5a647ea7085bd5ac25cd1f7d3b7136aa818a68278cbb382e510eac84e3f13d5"
+  },
+  "interval_95_percentile": {
+    "lower": 0.001141557738812953,
+    "upper": 0.004696630452338078
+  },
+  "libraries": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "python": "3.13.2"
+  },
+  "mean_ndcg_at_10": {
+    "hybrid": 0.10804771097632919,
+    "matrix_factorization": 0.10512146271667128
+  },
+  "method": {
+    "draws": "one rng.integers(0, n, size=n) call per resample",
+    "interval": "two-sided 95% percentile (2.5th and 97.5th percentiles)",
+    "method": "paired user-level bootstrap on the final-test cohort",
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "proposed_implementation": "numpy.random.default_rng(42); resample user indices; numpy.percentile default (linear) interpolation",
+    "resample_size": "number of evaluated test users, with replacement",
+    "resamples": 10000,
+    "seed": 42,
+    "statistic": "mean of d_u = NDCG@10_hybrid(u) - NDCG@10_MF(u)",
+    "user_order": "ascending userId"
+  },
+  "observed_mean_difference": 0.0029262482596579143,
+  "observed_minus_summary": 1.734723475976807e-18,
+  "practical_margin": 0.01,
+  "scope_note": "Interval and threshold comparisons only. The overall trade-off conclusion is left to P3.10.",
+  "strict_comparisons": {
+    "interval_strictly_contains_margin": false,
+    "interval_strictly_contains_zero": false,
+    "lower_gt_margin": false,
+    "lower_gt_zero": true,
+    "lower_lt_margin": true,
+    "lower_lt_zero": false,
+    "upper_gt_margin": false,
+    "upper_gt_zero": true,
+    "upper_lt_margin": true,
+    "upper_lt_zero": false
+  },
+  "summary_file_difference": 0.0029262482596579126,
+  "task": "P3.8 paired user-level bootstrap on the P3.9 final test",
+  "user_differences": {
+    "negative": 839,
+    "positive": 961,
+    "zero": 2735
+  }
+}

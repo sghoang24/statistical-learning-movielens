@@ -1,0 +1,5 @@
+measure,comparison,users,mean,median,p25,p75,min,max,users_overlap_0,users_overlap_1,users_overlap_2,users_overlap_3,users_overlap_4,users_overlap_5,users_overlap_6,users_overlap_7,users_overlap_8,users_overlap_9,users_overlap_10
+top10_overlap_movies,mf_vs_item_cf,4535,0.7237045203969129,0.0,0.0,1.0,0.0,7.0,2541,1187,484,214,70,30,8,1,0,0,0
+top10_overlap_movies,mf_vs_hybrid,4535,7.510253583241456,8.0,7.0,8.0,1.0,10.0,0,1,7,27,83,266,559,1108,1360,929,195
+top10_overlap_movies,item_cf_vs_hybrid,4535,1.5618522601984564,1.0,1.0,2.0,0.0,7.0,1105,1383,1057,573,270,107,28,12,0,0,0
+spearman_all_eligible_candidates,mf_vs_item_cf,4535,0.9302831015517099,0.9438253368110111,0.9177978973691039,0.9597246783267082,0.21627991618580436,0.9898334475497583,,,,,,,,,,,

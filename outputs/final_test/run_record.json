@@ -1,0 +1,310 @@
+{
+  "clipping_policy": "Ranking is never clipped. Rating metrics blend raw scores (hybrid), then clip once to [0.5, 5]. MF's [1, 5] training monitor is a fitting setting only.",
+  "code": {
+    "git_changed_tracked_files": [
+      ".vscode/settings.json",
+      "src/model_artifacts.py"
+    ],
+    "git_commit": "eb38cd9dcdb23271202549984f5d0aa847ea9c2e",
+    "git_state_note": "Taken before the run created files. The flag covers modified and untracked files that Git does not ignore; source_sha256_lf identifies the exact src/*.py used.",
+    "git_uncommitted_changes": true,
+    "git_untracked_files": [
+      "deliverables/MovieLens_P3.4_Model_Disagreement.md",
+      "deliverables/MovieLens_P3.5_Rating_vs_Ranking.md",
+      "deliverables/phase3_approval_evidence.json",
+      "deliverables/phase3_delegated_authorization.json",
+      "outputs/phase3_disagreement_per_user.csv",
+      "outputs/phase3_disagreement_results.csv",
+      "outputs/phase3_rating_vs_ranking.csv",
+      "src/analyze_disagreement.py",
+      "src/analyze_rating_vs_ranking.py",
+      "src/check_disagreement.py",
+      "src/check_final_test.py",
+      "src/check_rating_vs_ranking.py",
+      "src/run_final_test.py"
+    ],
+    "source_sha256_lf": {
+      "analyze_disagreement.py": "4d16564cf0ad14b9ae9bde4b3aaa7096cd99fbd070d0a59096324915a9daf172",
+      "analyze_rating_vs_ranking.py": "2d14f5578cdee75ed4b17d70c1d088f1a931233c8bae71ac9e19d6def04a00eb",
+      "audit_eligibility.py": "e6bae5d145fff311f2987cbc2ecc1eb9d862ea4364883ba9885f3f054431feac",
+      "audit_popularity.py": "728631e9edde67e541952fec3183ff49c3160eb9c88d6e5bce819d6180e9cdf4",
+      "bias.py": "bf175c0934199f0e9082b7e94820764fbc7f3f7fa650ab6027f50cf755447a37",
+      "catalogue.py": "5ae90fe0186316501c64d3abef02c84d82538aa9fe6643bc486c2d21937e3bd3",
+      "check_candidates.py": "5ea6779bd7cff9fd914b9ef1f629a71c0e018681ab2faa6354baa60377e9dbc4",
+      "check_disagreement.py": "004a2ecef13dcb4a0ef132ae6d432a4a1b05ba954b5deb7131001c289b7b8b66",
+      "check_final_test.py": "e4eb724ceb540f7f7eed14c13781a563c8b91e32fda14f56f5702874260e8119",
+      "check_hybrid.py": "18f2b106caec40df39aca15e5c8e770d39fe5f1a248b610d3e5b12accd259d49",
+      "check_hybrid_endpoints.py": "37c211caf996132c88a0ca77638536ab3f894b077c09818674e5958b57810e99",
+      "check_hybrid_sweep.py": "84c8fc13e6220af37052f35cb15bbf4190a1294864670d4ed4d26dfe16e400dd",
+      "check_model_artifacts.py": "e410ed8a018a892b0d8057977a2201eb3a3fdf24b9189d5deaf9e7226ada7991",
+      "check_phase2.py": "670e84498f26a377a82c9939753389a67523c072f3d867fcd53b2705dd3a05ee",
+      "check_phase2_metrics.py": "40cdb0babe9dc3620e5ba33bb320aac4e2476ad0cfde0a6cc806292c8b0916e3",
+      "check_rating_vs_ranking.py": "0343fa3e313c8007d7e285f780de997d665173261cae5dc79ddbdf7efdd19894",
+      "grid_cache.py": "22b69bcfb4e34d187b0a47a075b1535e2e61b3111eaefd6d25eb7a9a491f3e7f",
+      "hybrid.py": "90cc44dc6b33f719dcccab8e4c949fa264dacd579e1eb21db438b41e90325944",
+      "item_cf.py": "56d2767bf629ad0069026ee6e8caef45bc801fba7beec7c0456979eac09de630",
+      "matrix_factorization.py": "7a27d678ed46036e1daa74c9cf63bac73d353617b8eadcf38d47d5399490f14e",
+      "metrics.py": "154cd5b1db954ab7dd7739db3823c96a8b1a1b65d22ce0337175fb7be9026d81",
+      "model_artifacts.py": "ded2a2f0458918bbe464630c2e1bccef4f493b4091c1dc2d90078f4dde145543",
+      "models.py": "7eea4f6d36c9d5514521e99c407ccfe7582340184b0c0ef0ee9a9dc5dee4c458",
+      "pipeline.py": "5cda49488cb82a8086e02dc5a8a9cab412a263c99d2ad4705bce85273e206767",
+      "popularity.py": "67ea9a7003f820bb2805e431f5ce971b16a1a1e99adec692382a91cd0d4659c3",
+      "prepare_datasets.py": "6fced3cd73a04029b6e4466c45ac637d1f9284cddd84c8a56b5494a6a2c13a6f",
+      "ratings.py": "4ee151c013181dd21eacc06c7918d9b0922cbc0101319823bd175aefa29502a1",
+      "run_final_test.py": "2a899541d0e6ad6f28af03c3f2c693ff6b4253ad7b164388e3b1cd1706194481",
+      "run_hybrid_endpoints.py": "2437165d020682a713eb09b3efe3c94a714eb3a3debf938a3ade6c649b87644b",
+      "run_hybrid_sweep.py": "950cbaabf73bc781b2e40d77b11d5f3a88ab290b0fdf2f32bb0d4b4a3fa5662e",
+      "run_phase2_validation.py": "b3610b85bb48ec8c75fbc7d8887bb7e7eebb3cee707d1019e60a515a131b2cfb",
+      "run_popularity_validation.py": "c14c63b0840f32fce8688f3cfebd9ba7f668d2c8423a1f16c3fa56f4db3e9cae",
+      "splits.py": "6468743b48a1f276de578fa01a5535aa844324dde89d27cffb256c37e55ad8e0",
+      "tune_extension.py": "0c23dfceade88946b1033018af74d05647025c599bacbfe4326e2b0a8fa6b646",
+      "tune_models.py": "f910642f955ead040fa565a5860a2d11137db363d5cccf8ae81a05992fa3dcee",
+      "validation.py": "327741b8c9b310b928916433247dcd7408d6e3d269716e84046b1cd2843d2b19"
+    }
+  },
+  "component_grid_cache": {
+    "content_sha256": "146bea79b648cf8b67c8e988308460876e2303de7028226b633c8bfd8b6ff9f2",
+    "path": "C:/Users/Truong/Desktop/projects/statistical-learning-movielens/artifacts/final_test/final_test/grids/hybrid-components-before-2018-01-01.npz"
+  },
+  "configuration_confirmation": {
+    "form": "verbal confirmation of the frozen Phase 3 setup and authorization of the final-test run, as reported when the approval-file gate was removed",
+    "frozen_draft_status_note": "The frozen draft is unchanged and its status fields still read 'pending'.",
+    "p1_9_review": "not recorded as completed",
+    "p2_9_review": "not recorded as completed (including the second-member reproduction)",
+    "statement": "The project lead confirmed the Phase 3 configuration before test scoring.",
+    "verified_by_runner": false,
+    "written_signatures_a_b_c": "none recorded"
+  },
+  "data_identity": {
+    "catalogue_file_sha256": "f78f5d29d7297ae41e14bf7a58e1f74005d0a1e9f47daec142b205fd061d5217",
+    "cohort": {
+      "movie_ids_sha256": "6305a786bfbf0e46c8b4addb3754bfdf841200504c76d7499c9458e3046b954c",
+      "n_movies": 17965,
+      "n_users": 4535,
+      "users_sha256": "d019ad0506ad91419c55e60f0c40573562f49381579f18f838bb895ca5a6f09a"
+    },
+    "eligible_users_pre_2017": 142184,
+    "less_popular_movies": 14372,
+    "outcome_rows": 2511395,
+    "outcome_window_utc": [
+      1514764800,
+      1577836800
+    ],
+    "positive_pair_counts": {
+      "Distinct positive pairs in 2018-2019": 1678095,
+      "Eligible positive pairs": 155571,
+      "Pre-2017-eligible users": 142184,
+      "Removed as previously rated": 0,
+      "Removed by catalogue requirement": 67168,
+      "Removed by user history requirement": 1455356,
+      "Users with eligible positives": 4535
+    },
+    "pre_2017_history": {
+      "rows": 20798765,
+      "sha256": "25b049613331bbd2caeca02657228f569e2c5b56096c5ada9e8b425747a309e8"
+    },
+    "pre_2018_training_history": {
+      "rows": 22488700,
+      "sha256": "98aecaf5c891c521514af048cda4f850803a1892c99fcac8efc42f659cb5f661"
+    },
+    "raw_ratings_sha256": "9c85525758597dca76e8d98cebb9c13e018c2317b09a0878b6d383179526e385",
+    "training_cutoff_utc": 1514764800
+  },
+  "endpoint_checks": {
+    "w=0_equals_matrix_factorization": {
+      "grid_equal": true,
+      "lists_equal": true
+    },
+    "w=1_equals_item_cf": {
+      "grid_equal": true,
+      "lists_equal": true
+    }
+  },
+  "fallback_counts": {
+    "eligible_candidate_pairs": 79109603,
+    "grid_cells": 81471275,
+    "item_cf_filled_cells": 77055156,
+    "item_cf_filled_eligible_pairs": 76335346,
+    "item_cf_filled_share_of_cells": 0.9457953861652466,
+    "mf_filled_cells": 0
+  },
+  "frozen_configuration": {
+    "comparator": "matrix_factorization",
+    "component_settings": {
+      "fallback": {
+        "lambda_movie": 10.0,
+        "lambda_user": 10.0,
+        "max_passes": 20,
+        "seed": 0,
+        "tolerance": 1e-06
+      },
+      "item_cf": {
+        "min_similarity": 0.0,
+        "top_k": 3
+      },
+      "matrix_factorization": {
+        "lambda_movie": 10.0,
+        "lambda_user": 10.0,
+        "max_iter": 20,
+        "monitor_clip_max": 5.0,
+        "monitor_clip_min": 1.0,
+        "n_factors": 24,
+        "regularization": 30.0,
+        "seed": 0,
+        "tolerance": 0.0001
+      }
+    },
+    "final_test_plan": {
+      "catalogue": "fixed 17,965-movie pre-2017 catalogue (unchanged)",
+      "evaluated_users": "eligible users with at least one test positive",
+      "exclusions": "all movies the user rated before 2018-01-01",
+      "less_popular_classification": "fixed top 3,593 by pre-2017 count (ties by movieId)",
+      "not_yet_implemented": "test positives file and final-test runner (P3.9)",
+      "popularity_reference": "recount on pre-2018 ratings; reported separately",
+      "positives": "2018-2019 ratings > 3 on catalogue movies not rated before 2018-01-01",
+      "recommendation_date_utc": 1514764800,
+      "refit_history": "all ratings before 2018-01-01 UTC (including 2017)",
+      "refit_history_rows_expected": 22488700,
+      "refit_models": "Item-CF, MF and fallback with the frozen settings and seeds; no retuning",
+      "report": "all three NDCG@10 means (hybrid, MF, Item-CF), paired difference and interval; Recall@10, coverage, less-popular exposure",
+      "runtime_required": "Measure and report the configured hybrid's full runtime, from fitting Item-CF, MF and the fallback through scoring, blending and top-10 generation, under the same conditions as MF alone; report the amortized sweep cost separately (P1.6).",
+      "scoring_window_utc": [
+        1514764800,
+        1577836800
+      ],
+      "user_eligibility": "at least one pre-2017 rating (frozen P1.2 rule)"
+    },
+    "item_cf_weight": 0.2,
+    "practical_margin": 0.01,
+    "scoring_and_ranking_rules": {
+      "alignment": "both components scored on the same ordered original userId/movieId arrays",
+      "blend": "hybrid = w * item_cf + (1 - w) * mf on the raw, unclipped component scores",
+      "missing_scores": "missing or non-finite component scores filled with the shared fallback bias model (settings above) before blending; counts recorded per component",
+      "ranking": "blended scores ranked without clipping; movies the user rated before the recommendation date excluded after blending (cohort.rank_top_k); exact ties broken by ascending movieId; 10 movies returned",
+      "rating_metrics": "for RMSE/MAE, blend the raw scores first, then clip the resulting rating prediction once to [0.5, 5]",
+      "rating_metrics_clip": [
+        0.5,
+        5.0
+      ]
+    },
+    "uncertainty": {
+      "interval": "two-sided 95% percentile (2.5th and 97.5th percentiles)",
+      "method": "paired user-level bootstrap on the final-test cohort",
+      "proposed_implementation": "numpy.random.default_rng(42); resample user indices; numpy.percentile default (linear) interpolation",
+      "resample_size": "number of evaluated test users, with replacement",
+      "resamples": 10000,
+      "seed": 42,
+      "statistic": "mean of d_u = NDCG@10_hybrid(u) - NDCG@10_MF(u)"
+    }
+  },
+  "frozen_draft": {
+    "path": "deliverables/phase3_frozen_experiment_draft.json",
+    "sha256_lf": "3c5f4fdc56b1ee7ac5cee70e9c911cf607f3cfd8be7fc1a484c3aaa611e0860a",
+    "status_field_in_file": "draft_pending_all_member_approval"
+  },
+  "isolation": {
+    "models_ready_utc": "2026-11-28T17:30:39+00:00",
+    "test_outcomes_first_loaded_utc": "2026-11-28T17:30:39+00:00"
+  },
+  "libraries": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "python": "3.13.2",
+    "scipy": "1.18.1"
+  },
+  "libraries_differ_from_validation": {},
+  "model_artifacts": {
+    "bias_baseline": {
+      "content_sha256": "0c6af3579665dee8a2df3b3aec67d13d2c8ff06d03ebe0e9ebde0c3b82b00af6",
+      "fitted_utc": "2026-11-28T17:30:38+00:00",
+      "path": "C:/Users/Truong/Desktop/projects/statistical-learning-movielens/artifacts/final_test/final_test/models/bias_baseline-before-2018-01-01.npz"
+    },
+    "fallback": {
+      "content_sha256": "b43ecebb308a2f087517ed2b50e1801f5365a65a9cc8ae5434ddcd9343900280",
+      "fitted_utc": "2026-11-28T17:17:11+00:00",
+      "path": "C:/Users/Truong/Desktop/projects/statistical-learning-movielens/artifacts/final_test/final_test/models/fallback-before-2018-01-01.npz"
+    },
+    "item_cf": {
+      "content_sha256": "bc688ba6179d1a99498e6b9035c9cb3f1b7a2012c7fca7f61c20615e094722b8",
+      "fitted_utc": "2026-11-28T17:22:51+00:00",
+      "path": "C:/Users/Truong/Desktop/projects/statistical-learning-movielens/artifacts/final_test/final_test/models/item_cf-before-2018-01-01.npz"
+    },
+    "matrix_factorization": {
+      "content_sha256": "3c5f4eff7a3590c54ef96725875bafe07db7f1f4170b2dc1be0022dfcf57ac1f",
+      "fitted_utc": "2026-11-28T17:30:33+00:00",
+      "path": "C:/Users/Truong/Desktop/projects/statistical-learning-movielens/artifacts/final_test/final_test/models/matrix_factorization-before-2018-01-01.npz"
+    }
+  },
+  "model_artifacts_reused_from": null,
+  "not_done_here": [
+    "paired bootstrap (P3.8)",
+    "exposure analysis (P3.6)",
+    "conclusions (P3.10)"
+  ],
+  "output_sha256": {
+    "fallback_counts.json": "06b9d579dd9cd90f6f4c5431b67893948f1e7c718e27fae6d660f833a66f7ce5",
+    "per_user_metrics.csv": "a699c3c5335732a3004f7f4d5860944ccab044e63b284eceb6d255e24a141ca8",
+    "rating_metrics.csv": "cb831fcb8d49bd9101489a93e020ab5a0c78da9787eef15e285e405856ae5a38",
+    "rating_pairs.csv.gz": "f5c88e07400933a4758b33e0dd67e523cf224caa19fc9c5f497fa58fd1cf4082",
+    "runtime.json": "d601c427789ed296380ff3bfd636a387e02488198c0160a6d2dc31f637789958",
+    "summary_metrics.csv": "6d2dbef393cd52efb80e77e86d3757ac0e857ba89d34c7a3492b68a77c4058bf",
+    "test_positives.csv": "16fb4f2751efcd29232082954e6acd3331526bfbdbe0683ad65b3632623f2f3a",
+    "top10_bias.csv": "2f0cfada995c11bd8d2763d8a3b471bbb00f9af7c5c5e9272660776c05861ab9",
+    "top10_hybrid.csv": "1cd592c58fe84b6527993d31f7e8c917d133a008722c16cd7daaeee7ba517574",
+    "top10_item_cf.csv": "f19659a2e8011816658b39bc48b608bf1774e618f45294cf30c816168add3e3f",
+    "top10_matrix_factorization.csv": "7c5591c050ab2ef28f669d8db88b313b7d24c4df63414c07a1edb6f2bf18708f",
+    "top10_popularity.csv": "f5a647ea7085bd5ac25cd1f7d3b7136aa818a68278cbb382e510eac84e3f13d5"
+  },
+  "pre_test_additions_not_in_frozen_draft": {
+    "bias_baseline_settings": {
+      "lambda_movie": 320.0,
+      "lambda_user": 320.0,
+      "max_passes": 20,
+      "seed": 0,
+      "tolerance": 1e-06
+    },
+    "bias_baseline_source": {
+      "path": "outputs/phase2_selected_config_extended.json",
+      "sha256_lf": "3896f30bc3d3a5ab8da6b63094f518c898486f59b6d60131f74d1bce1b1184a6"
+    },
+    "final_test_rmse_mae": "see rating_evaluation",
+    "ids": [
+      "tuned_bias_baseline_lambda_320",
+      "final_test_rmse_mae"
+    ]
+  },
+  "rating_evaluation": {
+    "clip": [
+      0.5,
+      5.0
+    ],
+    "counts": {
+      "rating_pairs": 261708,
+      "rating_pairs_at_or_below_3": 106137,
+      "removed_duplicate_pairs": 0,
+      "removed_not_evaluated_user": 2132052,
+      "removed_outside_catalogue": 117635,
+      "removed_rated_before_2018": 0,
+      "users_with_rating_pairs": 4535,
+      "window_ratings": 2511395
+    },
+    "formulas": "src.metrics.rmse and src.metrics.mae over all pairs, equally weighted",
+    "item_cf_pairs_scored_directly": 95243,
+    "pair_definition": "Observed ratings (all values) with 2018-01-01 <= time < 2020-01-01 UTC by the evaluated ranking users (at least one test positive) on catalogue movies not rated by that user before 2018, one row per user-movie pair, sorted by userId then movieId.",
+    "predictions": {
+      "bias": "lambda 320/320 predict(), fallback for non-finite values, clipped to [0.5, 5] (src.run_phase2_validation.rating_predictions)",
+      "item_cf, matrix_factorization, hybrid": "cached component grids (non-finite scores already filled by the lambda 10/10 fallback); raw scores blended as w*item_cf + (1-w)*mf with w = 1, 0 and the frozen weight, then clipped once to [0.5, 5] (src.hybrid.rating_predictions)",
+      "popularity": "outside the rating-metric scope: popularity produces ranking counts, not star-rating predictions (P1.5, P2.1)"
+    },
+    "reproduce_from": "rating_pairs.csv.gz (observed rating, each clipped prediction)"
+  },
+  "run_started_utc": "2026-11-28T17:16:59+00:00",
+  "seeds": {
+    "bias_baseline": 0,
+    "bootstrap_reserved_for_p3_8": 42,
+    "fallback": 0,
+    "item_cf": "deterministic (no seed)",
+    "matrix_factorization": 0
+  },
+  "task": "P3.9 final held-out evaluation"
+}

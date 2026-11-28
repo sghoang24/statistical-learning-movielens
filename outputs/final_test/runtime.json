@@ -1,0 +1,40 @@
+{
+  "amortized_validation_sweep_note": "The P3.2 cache-based sweep cost is recorded separately in the frozen draft; it is not included.",
+  "bias_baseline_end_to_end_seconds": 9.461750800022855,
+  "configured_hybrid_end_to_end_seconds": 810.9233472999185,
+  "fit_seconds": {
+    "bias_baseline": 5.052909399848431,
+    "fallback": 6.395778900012374,
+    "item_cf": 338.94881090009585,
+    "matrix_factorization": 458.19621269986965
+  },
+  "hardware": {
+    "logical_cpus": 20,
+    "total_memory_gb": 15.7
+  },
+  "item_cf_alone_end_to_end_seconds": 351.93842120002955,
+  "method": "Sum of stage timings measured sequentially in one process. The hybrid is charged its three components (not the bias baseline), filling, blending and its top-10 ranking. Rating-metric prediction time is excluded. MF alone is charged the fallback only if it needed it (MF missing scores: 0). Artifact saving, hashing, metrics and endpoint checks are excluded.",
+  "mf_alone_end_to_end_seconds": 462.91577329998836,
+  "mf_alone_plus_fallback_cost_seconds": 469.43065179977566,
+  "mode": "fresh_fit",
+  "popularity_reference_seconds": 3.739710600115359,
+  "ranking_seconds": {
+    "blend_hybrid": 0.46144909993745387,
+    "top10_bias": 4.299107100116089,
+    "top10_hybrid": 4.326693600043654,
+    "top10_item_cf": 4.374972200021148,
+    "top10_mf": 4.344017700059339
+  },
+  "scoring_seconds": {
+    "bias_baseline_score_candidates": 0.10973430005833507,
+    "fallback_score_candidates": 0.1190995997749269,
+    "fill_and_assembly": 0.6187678002752364,
+    "item_cf_score_candidates": 1.4809917998500168,
+    "mf_score_candidates": 0.3755429000593722
+  },
+  "shared_seconds_excluded_from_model_totals": {
+    "build_cohort": 2.9094512001611292,
+    "load_history": 2.4857715000398457,
+    "load_test_outcomes": 2.0667737000621855
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "evaluated_users": 4535,
+  "full_cohort_minus_p39_summary": {
+    "mean_ndcg_hybrid": 0.0,
+    "mean_ndcg_mf": 0.0,
+    "mean_paired_ndcg_difference": 1.734723475976807e-18,
+    "mean_paired_recall_difference": 1.3010426069826053e-18,
+    "mean_recall_hybrid": 0.0,
+    "mean_recall_mf": 0.0
+  },
+  "grouping_variable": "number of the user's ratings before 2017-01-01 UTC, all movies",
+  "input_sha256": {
+    "RUN_STATUS.json": "64ae194304fd1943c3082201507b0be7735a9e722b536938aa73ca673a9bb24b",
+    "fallback_counts.json": "06b9d579dd9cd90f6f4c5431b67893948f1e7c718e27fae6d660f833a66f7ce5",
+    "per_user_metrics.csv": "a699c3c5335732a3004f7f4d5860944ccab044e63b284eceb6d255e24a141ca8",
+    "rating_metrics.csv": "cb831fcb8d49bd9101489a93e020ab5a0c78da9787eef15e285e405856ae5a38",
+    "rating_pairs.csv.gz": "f5c88e07400933a4758b33e0dd67e523cf224caa19fc9c5f497fa58fd1cf4082",
+    "run_record.json": "e6949ca2b32cb2d0ce239c4be7352d97d5dd793ecb7d21f00546d83a249d769b",
+    "runtime.json": "d601c427789ed296380ff3bfd636a387e02488198c0160a6d2dc31f637789958",
+    "summary_metrics.csv": "6d2dbef393cd52efb80e77e86d3757ac0e857ba89d34c7a3492b68a77c4058bf",
+    "test_positives.csv": "16fb4f2751efcd29232082954e6acd3331526bfbdbe0683ad65b3632623f2f3a",
+    "top10_bias.csv": "2f0cfada995c11bd8d2763d8a3b471bbb00f9af7c5c5e9272660776c05861ab9",
+    "top10_hybrid.csv": "1cd592c58fe84b6527993d31f7e8c917d133a008722c16cd7daaeee7ba517574",
+    "top10_item_cf.csv": "f19659a2e8011816658b39bc48b608bf1774e618f45294cf30c816168add3e3f",
+    "top10_matrix_factorization.csv": "7c5591c050ab2ef28f669d8db88b313b7d24c4df63414c07a1edb6f2bf18708f",
+    "top10_popularity.csv": "f5a647ea7085bd5ac25cd1f7d3b7136aa818a68278cbb382e510eac84e3f13d5"
+  },
+  "intervals_or_tests_computed": false,
+  "libraries": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "python": "3.13.2"
+  },
+  "pre_2017_count": {
+    "max": 14790,
+    "median": 295.0,
+    "min": 1
+  },
+  "task": "P3.7 exploratory user-history subgroups (final test)",
+  "threshold_source": "P1.2 and P1.5 sensitivity cutoffs (5, 10, 20; 1+ is the full cohort). Not recorded in the frozen P3.3 draft or run record."
+}

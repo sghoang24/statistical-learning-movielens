@@ -263,6 +263,29 @@ def expected_metadata(role: str, model, cutoff: int, fingerprint: dict) -> dict:
     }
 
 
+def git_worktree_state() -> dict:
+    """Commit and working-tree state; ``None`` values if Git is unavailable.
+
+    ``git_uncommitted_changes`` is true for any modified, staged, deleted or
+    untracked file that Git does not ignore.
+    """
+    try:
+        commit = subprocess.run(
+            ["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True
+        ).stdout.strip()
+        lines = subprocess.run(
+            ["git", "status", "--porcelain", "--untracked-files=all"],
+            capture_output=True, text=True, check=True,
+        ).stdout.splitlines()
+    except (OSError, subprocess.CalledProcessError):
+        return {"git_commit": None, "git_uncommitted_changes": None,
+                "git_changed_tracked_files": None, "git_untracked_files": None}
+    untracked = sorted(line[3:] for line in lines if line.startswith("??"))
+    changed = sorted(line[3:] for line in lines if line and not line.startswith("??"))
+    return {"git_commit": commit, "git_uncommitted_changes": bool(untracked or changed),
+            "git_changed_tracked_files": changed, "git_untracked_files": untracked}
+
+
 def _informational() -> dict:
     info = {
         "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -271,18 +294,9 @@ def _informational() -> dict:
         "pandas": pd.__version__,
         "scipy": scipy.__version__,
     }
-    try:
-        info["git_commit"] = subprocess.run(
-            ["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True
-        ).stdout.strip()
-        info["git_uncommitted_changes"] = bool(
-            subprocess.run(
-                ["git", "status", "--porcelain", "--untracked-files=no"],
-                capture_output=True, text=True, check=True,
-            ).stdout.strip()
-        )
-    except (OSError, subprocess.CalledProcessError):
-        info["git_commit"] = None
+    state = git_worktree_state()
+    info["git_commit"] = state["git_commit"]
+    info["git_uncommitted_changes"] = state["git_uncommitted_changes"]
     if MANIFEST_PATH.is_file():
         manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
         info["raw_ratings_sha256"] = manifest.get("source", {}).get("sha256")

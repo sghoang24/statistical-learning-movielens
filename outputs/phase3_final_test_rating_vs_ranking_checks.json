@@ -1,0 +1,94 @@
+{
+  "evaluated_users": 4535,
+  "input_sha256": {
+    "RUN_STATUS.json": "64ae194304fd1943c3082201507b0be7735a9e722b536938aa73ca673a9bb24b",
+    "fallback_counts.json": "06b9d579dd9cd90f6f4c5431b67893948f1e7c718e27fae6d660f833a66f7ce5",
+    "per_user_metrics.csv": "a699c3c5335732a3004f7f4d5860944ccab044e63b284eceb6d255e24a141ca8",
+    "rating_metrics.csv": "cb831fcb8d49bd9101489a93e020ab5a0c78da9787eef15e285e405856ae5a38",
+    "rating_pairs.csv.gz": "f5c88e07400933a4758b33e0dd67e523cf224caa19fc9c5f497fa58fd1cf4082",
+    "run_record.json": "e6949ca2b32cb2d0ce239c4be7352d97d5dd793ecb7d21f00546d83a249d769b",
+    "runtime.json": "d601c427789ed296380ff3bfd636a387e02488198c0160a6d2dc31f637789958",
+    "summary_metrics.csv": "6d2dbef393cd52efb80e77e86d3757ac0e857ba89d34c7a3492b68a77c4058bf",
+    "test_positives.csv": "16fb4f2751efcd29232082954e6acd3331526bfbdbe0683ad65b3632623f2f3a",
+    "top10_bias.csv": "2f0cfada995c11bd8d2763d8a3b471bbb00f9af7c5c5e9272660776c05861ab9",
+    "top10_hybrid.csv": "1cd592c58fe84b6527993d31f7e8c917d133a008722c16cd7daaeee7ba517574",
+    "top10_item_cf.csv": "f19659a2e8011816658b39bc48b608bf1774e618f45294cf30c816168add3e3f",
+    "top10_matrix_factorization.csv": "7c5591c050ab2ef28f669d8db88b313b7d24c4df63414c07a1edb6f2bf18708f",
+    "top10_popularity.csv": "f5a647ea7085bd5ac25cd1f7d3b7136aa818a68278cbb382e510eac84e3f13d5"
+  },
+  "item_cf_pairs_fallback_filled": 166465,
+  "item_cf_pairs_scored_directly": 95243,
+  "libraries": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "python": "3.13.2"
+  },
+  "max_abs_difference_from_rating_metrics": {
+    "mae": 1.1102230246251565e-16,
+    "rmse": 0.0
+  },
+  "model_pairs_compared": 6,
+  "pairs_where_mae_agrees_with_ndcg": 5,
+  "pairs_where_rmse_agrees_with_ndcg": 5,
+  "pairwise_order": [
+    {
+      "better_mae": "hybrid",
+      "better_ndcg": "hybrid",
+      "better_rmse": "hybrid",
+      "first": "hybrid",
+      "mae_agrees_with_ndcg": true,
+      "rmse_agrees_with_ndcg": true,
+      "second": "matrix_factorization"
+    },
+    {
+      "better_mae": "hybrid",
+      "better_ndcg": "hybrid",
+      "better_rmse": "hybrid",
+      "first": "hybrid",
+      "mae_agrees_with_ndcg": true,
+      "rmse_agrees_with_ndcg": true,
+      "second": "item_cf"
+    },
+    {
+      "better_mae": "hybrid",
+      "better_ndcg": "hybrid",
+      "better_rmse": "hybrid",
+      "first": "hybrid",
+      "mae_agrees_with_ndcg": true,
+      "rmse_agrees_with_ndcg": true,
+      "second": "bias"
+    },
+    {
+      "better_mae": "matrix_factorization",
+      "better_ndcg": "matrix_factorization",
+      "better_rmse": "matrix_factorization",
+      "first": "matrix_factorization",
+      "mae_agrees_with_ndcg": true,
+      "rmse_agrees_with_ndcg": true,
+      "second": "item_cf"
+    },
+    {
+      "better_mae": "matrix_factorization",
+      "better_ndcg": "matrix_factorization",
+      "better_rmse": "matrix_factorization",
+      "first": "matrix_factorization",
+      "mae_agrees_with_ndcg": true,
+      "rmse_agrees_with_ndcg": true,
+      "second": "bias"
+    },
+    {
+      "better_mae": "bias",
+      "better_ndcg": "item_cf",
+      "better_rmse": "bias",
+      "first": "item_cf",
+      "mae_agrees_with_ndcg": false,
+      "rmse_agrees_with_ndcg": false,
+      "second": "bias"
+    }
+  ],
+  "popularity_ndcg_rank_among_five": 3,
+  "ranks_are_among_the_four_rating_methods": true,
+  "rating_pairs": 261708,
+  "rating_pairs_at_or_below_3": 106137,
+  "task": "P3.5 final-test rating error versus ranking (descriptive)"
+}

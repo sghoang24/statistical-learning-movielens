@@ -1,0 +1,9 @@
+# The final-test outputs are verified by exact SHA-256 (run_record.json and the
+# pinned run_record hash). Keep their LF endings on every platform, so that a
+# Windows checkout with core.autocrlf=true does not change their bytes.
+outputs/final_test/*.csv text eol=lf
+outputs/final_test/*.json text eol=lf
+
+# Never convert line endings in binary files.
+*.gz binary
+*.png binary

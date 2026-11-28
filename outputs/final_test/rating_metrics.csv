@@ -1,0 +1,6 @@
+method,pairs,rmse,mae,note
+hybrid,261708,0.7995639841583682,0.5887808126446599,
+matrix_factorization,261708,0.8010739465185753,0.5904870003978815,
+item_cf,261708,0.8837401506987549,0.6520121815780899,
+bias,261708,0.8738961437528442,0.6501217249067702,
+popularity,0,,,"outside the rating-metric scope: popularity produces ranking counts, not star-rating predictions (P1.5, P2.1)"

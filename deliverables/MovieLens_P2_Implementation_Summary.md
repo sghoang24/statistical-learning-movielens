@@ -9,21 +9,21 @@ code, interfaces and how the pieces fit together.
 
 | Module                         | Lines | Purpose                                                                    |
 | ------------------------------ | ----: | -------------------------------------------------------------------------- |
-| `src/models.py`                |    52 | Shared `RatingModel` protocol, rating-range clip and history validation.   |
-| `src/popularity.py`            |    43 | P2.1 popularity ranking baseline.                                          |
-| `src/bias.py`                  |   105 | P2.2 regularized global/user/movie bias model.                             |
-| `src/item_cf.py`               |   170 | P2.3 adjusted-cosine item-based CF with a top-K neighbourhood.             |
-| `src/matrix_factorization.py`  |   185 | P2.4 explicit-feedback ALS with biases.                                    |
-| `src/pipeline.py`              |   144 | P2.6/P2.7 shared cohort, candidate exclusion, ranking and metric summary.  |
-| `src/run_phase2_validation.py` |   302 | P2.6–P2.8 runner: load selection, fit, rank, score, time and record.       |
-| `src/tune_models.py`           |   126 | P2.5 base tuning grid, validation selection and shared fallback settings.  |
-| `src/tune_extension.py`        |    90 | P2.5 targeted grid extensions combined with the base grid.                 |
-| `src/check_phase2.py`          |   217 | Synthetic self-checks for every model, the pipeline and rating clipping.   |
+| `src/recommenders/models.py`                |    52 | Shared `RatingModel` protocol, rating-range clip and history validation.   |
+| `src/recommenders/popularity.py`            |    43 | P2.1 popularity ranking baseline.                                          |
+| `src/recommenders/bias.py`                  |   105 | P2.2 regularized global/user/movie bias model.                             |
+| `src/recommenders/item_cf.py`               |   170 | P2.3 adjusted-cosine item-based CF with a top-K neighbourhood.             |
+| `src/recommenders/matrix_factorization.py`  |   185 | P2.4 explicit-feedback ALS with biases.                                    |
+| `src/evaluation/pipeline.py`              |   144 | P2.6/P2.7 shared cohort, candidate exclusion, ranking and metric summary.  |
+| `src/experiments/run_phase2_validation.py` |   302 | P2.6–P2.8 runner: load selection, fit, rank, score, time and record.       |
+| `src/experiments/tune_models.py`           |   126 | P2.5 base tuning grid, validation selection and shared fallback settings.  |
+| `src/experiments/tune_extension.py`        |    90 | P2.5 targeted grid extensions combined with the base grid.                 |
+| `src/checks/check_phase2.py`          |   217 | Synthetic self-checks for every model, the pipeline and rating clipping.   |
 
 No existing Phase 1 module was redesigned; the models and pipeline consume the
 frozen P1.3–P1.5 protocol outputs unchanged.
 
-## 1. Shared model interface (`src/models.py`)
+## 1. Shared model interface (`src/recommenders/models.py`)
 
 - `RatingModel` — a `runtime_checkable` `typing.Protocol` with `name`, `fit(history)`,
   `score_candidates(user_ids, movie_ids)` and `predict(pairs)`.
@@ -38,13 +38,13 @@ frozen P1.3–P1.5 protocol outputs unchanged.
 
 ## 2. Models
 
-### P2.1 Popularity (`src/popularity.py`)
+### P2.1 Popularity (`src/recommenders/popularity.py`)
 
 - Ranks candidates by pre-2017 rating count, regardless of star value.
 - `score_candidates` broadcasts the count; `predict` raises `NotImplementedError`
   because popularity produces ranking scores, not star predictions.
 
-### P2.2 Regularized bias (`src/bias.py`)
+### P2.2 Regularized bias (`src/recommenders/bias.py`)
 
 - Predicts `mu + b_u + b_i`.
 - Alternating updates: `b_u = sum(r - mu - b_i) / (count_u + lambda_u)`, then the
@@ -52,7 +52,7 @@ frozen P1.3–P1.5 protocol outputs unchanged.
 - Missing user/movie biases default to zero.
 - Selected and benchmarked configuration: **λ_user = λ_movie = 320**.
 
-### P2.3 Item-CF (`src/item_cf.py`)
+### P2.3 Item-CF (`src/recommenders/item_cf.py`)
 
 - Adjusted-cosine similarity from user-mean-centred ratings, positive neighbours
   only, reduced to each item's top-K neighbours (`_top_k_neighbours`, `argpartition`).
@@ -68,7 +68,7 @@ frozen P1.3–P1.5 protocol outputs unchanged.
   With k=3, 95.1% of the validation score grid is filled by the fallback
   (see the benchmark record).
 
-### P2.4 Matrix factorization (`src/matrix_factorization.py`)
+### P2.4 Matrix factorization (`src/recommenders/matrix_factorization.py`)
 
 - Explicit-feedback ALS with global, user and movie biases; per-row
   `np.linalg.solve` over the latent Gram matrix (`_solve_rows`).
@@ -89,7 +89,7 @@ frozen P1.3–P1.5 protocol outputs unchanged.
 - This split was essential: clipping inside ranking pushed the ascending-`movieId`
   tie-break onto the oldest obscure titles and collapsed MF's NDCG@10.
 
-## 3. Shared evaluation pipeline (`src/pipeline.py`)
+## 3. Shared evaluation pipeline (`src/evaluation/pipeline.py`)
 
 - `EvaluationCohort(catalogue, positives)` — fixed inputs shared by every model:
   the 17,965-movie catalogue (P1.4) and the user-to-positive map (P1.5).
@@ -98,12 +98,12 @@ frozen P1.3–P1.5 protocol outputs unchanged.
   **stable** argsort so exact ties break by ascending `movieId` (the catalogue is
   stored in ascending ID order).
 - `summary(ranked_lists)` — returns NDCG@10, Recall@10, coverage and less-popular
-  exposure via `src/metrics.py`, plus a per-user metrics frame.
+  exposure via `src/evaluation/metrics.py`, plus a per-user metrics frame.
 - `score_grid(model, cohort, fallback)` — scores the full grid and replaces
   non-finite entries with the bias fallback (P1.6 policy), reporting the count.
 - `recommendations_frame(cohort, ranked_lists)` — flattens top-10 lists to a CSV.
 
-## 4. P2.5 tuning (`src/tune_models.py`, `src/tune_extension.py`)
+## 4. P2.5 tuning (`src/experiments/tune_models.py`, `src/experiments/tune_extension.py`)
 
 - All settings were evaluated on the same 2017 validation cohort using pre-2017
   training history. Selection maximizes mean NDCG@10; coverage breaks exact ties.
@@ -126,12 +126,12 @@ frozen P1.3–P1.5 protocol outputs unchanged.
   distinct from the tuned standalone bias model (320/320). The reported Item-CF
   ranking therefore includes fallback scores; its coverage and NDCG are
   properties of this combined scoring policy.
-- `src.tune_extension` combines the base grid with the extension probes and
+- `src.experiments.tune_extension` combines the base grid with the extension probes and
   writes `outputs/phase2_selected_config_extended.json`. That file is the
   current selection; `outputs/phase2_selected_config.json` holds only the base
   grid's earlier choice (bias 80/80, Item-CF k=12, MF 24/30).
 
-## 5. P2.6–P2.8 runner (`src/run_phase2_validation.py`)
+## 5. P2.6–P2.8 runner (`src/experiments/run_phase2_validation.py`)
 
 - Loads the selection from `outputs/phase2_selected_config_extended.json` and
   fails before loading data if the file, a model or a required setting is
@@ -154,7 +154,7 @@ frozen P1.3–P1.5 protocol outputs unchanged.
   rating-metric clip range, the git commit, an uncommitted-changes flag and the
   completion time.
 
-## 6. Self-checks (`src/check_phase2.py`)
+## 6. Self-checks (`src/checks/check_phase2.py`)
 
 Deterministic synthetic tests, runnable without the full archive:
 
@@ -168,7 +168,7 @@ Deterministic synthetic tests, runnable without the full archive:
   returns exactly 0.5 / 5.0, unsupported Item-CF predictions stay `NaN`, and the
   runner clips fallback-filled values.
 
-Run with `python -m src.check_phase2`; all checks pass.
+Run with `python -m src.checks.check_phase2`; all checks pass.
 
 ## 7. How it fits the Phase 1 protocol
 
@@ -195,11 +195,11 @@ Run with `python -m src.check_phase2`; all checks pass.
 ## 9. Reproduction
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.prepare_datasets      # P1.7 datasets
-.\.venv\Scripts\python.exe -m src.check_phase2          # self-checks
-.\.venv\Scripts\python.exe -m src.tune_models           # base P2.5 grid
-.\.venv\Scripts\python.exe -m src.tune_extension        # targeted extensions + combined selection
-.\.venv\Scripts\python.exe -m src.run_phase2_validation # P2.6-P2.8 benchmarks from the combined selection
+.\.venv\Scripts\python.exe -m src.data.prepare_datasets      # P1.7 datasets
+.\.venv\Scripts\python.exe -m src.checks.check_phase2          # self-checks
+.\.venv\Scripts\python.exe -m src.experiments.tune_models           # base P2.5 grid
+.\.venv\Scripts\python.exe -m src.experiments.tune_extension        # targeted extensions + combined selection
+.\.venv\Scripts\python.exe -m src.experiments.run_phase2_validation # P2.6-P2.8 benchmarks from the combined selection
 ```
 
 ## 10. Status

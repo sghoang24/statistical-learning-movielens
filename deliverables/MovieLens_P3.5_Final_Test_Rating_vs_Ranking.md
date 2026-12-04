@@ -64,8 +64,8 @@ Popularity produces rating counts, not star predictions, so it has no RMSE or MA
 ## Files and reproduction
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.check_final_test_diagnostics
-.\.venv\Scripts\python.exe -m src.analyze_final_test_rating_vs_ranking
+.\.venv\Scripts\python.exe -m src.checks.check_final_test_diagnostics
+.\.venv\Scripts\python.exe -m src.diagnostics.analyze_final_test_rating_vs_ranking
 ```
 
 - `outputs/phase3_final_test_rating_vs_ranking.csv` — the comparison table.

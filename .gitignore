@@ -3,7 +3,7 @@ data/raw/
 data/processed/
 
 # Fitted model artifacts (local only; see src/model_artifacts.py)
-artifacts/
+/artifacts/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

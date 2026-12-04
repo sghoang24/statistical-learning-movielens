@@ -80,8 +80,8 @@ All values are means over the users in the group. Differences are **paired, hybr
 ## Files and reproduction
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.check_history_subgroups      # synthetic check
-.\.venv\Scripts\python.exe -m src.analyze_history_subgroups    # table and checks
+.\.venv\Scripts\python.exe -m src.checks.check_history_subgroups      # synthetic check
+.\.venv\Scripts\python.exe -m src.diagnostics.analyze_history_subgroups    # table and checks
 ```
 
 - `outputs/phase3_history_subgroups.csv` — one row per group, with its view, count limits, sample size, means, paired differences and direction counts.

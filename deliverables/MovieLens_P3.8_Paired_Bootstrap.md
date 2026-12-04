@@ -59,8 +59,8 @@ The method was fixed before the final test, in the frozen configuration saved in
 ## Files and reproduction
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.check_bootstrap     # synthetic check
-.\.venv\Scripts\python.exe -m src.analyze_bootstrap   # writes the results file
+.\.venv\Scripts\python.exe -m src.checks.check_bootstrap     # synthetic check
+.\.venv\Scripts\python.exe -m src.diagnostics.analyze_bootstrap   # writes the results file
 ```
 
 - **Results:** `outputs/phase3_bootstrap_results.json`. It holds the method, estimate, interval, comparisons, input hashes, library versions and a SHA-256 of the 10,000 bootstrap means (`cc15a27e…808d`). The means themselves are not saved; the script regenerates them.

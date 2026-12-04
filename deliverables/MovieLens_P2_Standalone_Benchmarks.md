@@ -81,7 +81,7 @@ The MF winner at `(24, 30)` exceeds `(16, 15)` by only 0.000085 NDCG@10, while t
 
 ## 3. Validation ranking results (P2.6, P2.7)
 
-Full validation run (`src.run_phase2_validation`) with the selected configurations on the 2017 cohort (4,778 users). Every selected model's NDCG@10, Recall@10, coverage, less-popular exposure and missing-score count is identical to its tuning row, and the popularity outputs are unchanged from the original benchmark.
+Full validation run (`src.experiments.run_phase2_validation`) with the selected configurations on the 2017 cohort (4,778 users). Every selected model's NDCG@10, Recall@10, coverage, less-popular exposure and missing-score count is identical to its tuning row, and the popularity outputs are unchanged from the original benchmark.
 
 | Model | Selected configuration | Mean NDCG@10 | Mean Recall@10 | Coverage (movies) | Coverage (% of catalogue) | Less-popular exposure |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -94,7 +94,7 @@ Matrix factorization is the strongest standalone model on the agreed validation 
 
 Popularity still beats both the bias model (−30.2% NDCG@10) and Item-CF (−20.6%). Item-CF now ranks above the bias model, and it recommends by far the widest range of movies (25.8% of the catalogue). The bias model at λ=320 concentrates on a small head: 154 distinct movies, and less-popular titles fill only 0.02% of its slots. MF combines the best relevance with the highest less-popular exposure (27.3% of slots).
 
-**Independent P2.7 check.** `python -m src.check_phase2_metrics` recalculated NDCG@10, Recall@10, coverage and less-popular exposure from the saved top-10 lists, with catalogue and positives re-derived from raw ratings. All four models matched the saved per-user and summary metrics within 1e-12; coverage counts matched exactly. All 4,778 users had 10 distinct, eligible, previously unrated recommendations. At the top-3,593 popularity boundary, all three movies with 865 pre-2017 ratings are inside the popular group and the next movie has 864, so no tie is split. Ascending movie ID remains the general deterministic tie rule, but it does not affect membership at this boundary.
+**Independent P2.7 check.** `python -m src.checks.check_phase2_metrics` recalculated NDCG@10, Recall@10, coverage and less-popular exposure from the saved top-10 lists, with catalogue and positives re-derived from raw ratings. All four models matched the saved per-user and summary metrics within 1e-12; coverage counts matched exactly. All 4,778 users had 10 distinct, eligible, previously unrated recommendations. At the top-3,593 popularity boundary, all three movies with 865 pre-2017 ratings are inside the popular group and the next movie has 864, so no tie is split. Ascending movie ID remains the general deterministic tie rule, but it does not affect membership at this boundary.
 
 **Item-CF fallback share.** The score grid has 4,778 × 17,965 = 85,836,770 cells. Item-CF produced a direct score for 4,239,529 of them (4.94%); the remaining 81,597,241 (95.06%) came from the bias fallback. The grid includes movies a user already rated, which are excluded at ranking, so this is a share of all scored cells rather than of eligible candidates. Item-CF's ranking results therefore describe Item-CF scores mixed with a fallback that dominates the grid. How many of the top-10 slots come from direct Item-CF scores has not yet been measured.
 
@@ -140,11 +140,11 @@ The RSS column is a single reading taken after scoring, in one process shared by
 From the project root, with the environment, MovieLens 25M raw ratings and processed datasets available:
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.prepare_datasets      # if datasets need preparation
-.\.venv\Scripts\python.exe -m src.check_phase2          # interface and clipping self-checks
-.\.venv\Scripts\python.exe -m src.tune_models           # corrected base grid; reruns every setting
-.\.venv\Scripts\python.exe -m src.tune_extension        # only unrecorded extension settings
-.\.venv\Scripts\python.exe -m src.run_phase2_validation # full benchmark from the extended selection
+.\.venv\Scripts\python.exe -m src.data.prepare_datasets      # if datasets need preparation
+.\.venv\Scripts\python.exe -m src.checks.check_phase2          # interface and clipping self-checks
+.\.venv\Scripts\python.exe -m src.experiments.tune_models           # corrected base grid; reruns every setting
+.\.venv\Scripts\python.exe -m src.experiments.tune_extension        # only unrecorded extension settings
+.\.venv\Scripts\python.exe -m src.experiments.run_phase2_validation # full benchmark from the extended selection
 ```
 
 The extension script reads the base grid and appends only missing probes to its extension CSV. Do not rerun the base grid casually after further code or fallback changes: combining results across differing model versions, datasets or fallback policies would make the selection table incomparable. The runner reads `phase2_selected_config_extended.json` directly and removes its own earlier outputs before fitting.

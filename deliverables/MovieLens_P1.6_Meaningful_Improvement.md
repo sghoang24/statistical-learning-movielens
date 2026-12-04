@@ -56,7 +56,7 @@ Use strict comparisons for claims that a bound exceeds or is below a threshold. 
 | Original wording | "Use full-precision predictions on the original rating scale and apply any clipping consistently before the blend." |
 | Proposed wording | Fill missing or non-finite component scores with the shared fallback before blending, blend the raw, unclipped component scores, and rank the blended scores without clipping. For RMSE and MAE, blend the raw scores first, then clip the resulting rating prediction once to [0.5, 5]. |
 
-**Reason.** This is the rule implemented in `src/hybrid.py` and used in the P3.1 endpoint check and the P3.2 validation sweep. Phase 2 ranked every standalone model on unclipped scores. Clipping before the blend would let scores saturate at 5 and break ties by movie ID, so w = 1 would no longer reproduce the standalone Item-CF ranking. MF's training-RMSE stopping monitor, which clips to [1, 5] while fitting, is a separate fitting setting. It is not part of this prediction or blending rule.
+**Reason.** This is the rule implemented in `src/recommenders/hybrid.py` and used in the P3.1 endpoint check and the P3.2 validation sweep. Phase 2 ranked every standalone model on unclipped scores. Clipping before the blend would let scores saturate at 5 and break ties by movie ID, so w = 1 would no longer reproduce the standalone Item-CF ranking. MF's training-RMSE stopping monitor, which clips to [1, 5] while fitting, is a separate fitting setting. It is not part of this prediction or blending rule.
 
 **Status.** Proposed, not yet approved. Protocol changes require approval from all three members. Until it is approved, the P3.1 and P3.2 results should be read as produced under the proposed rule.
 

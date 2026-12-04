@@ -40,8 +40,8 @@
 ## Files and reproduction
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.check_disagreement     # synthetic check
-.\.venv\Scripts\python.exe -m src.analyze_disagreement   # needs the local grid cache
+.\.venv\Scripts\python.exe -m src.checks.check_disagreement     # synthetic check
+.\.venv\Scripts\python.exe -m src.diagnostics.analyze_disagreement   # needs the local grid cache
 ```
 
 - `outputs/phase3_disagreement_results.csv` — summary table with overlap distributions.

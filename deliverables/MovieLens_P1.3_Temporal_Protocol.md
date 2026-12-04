@@ -17,7 +17,7 @@ This design uses 2017 ratings first as validation outcomes and later as history 
 
 ## Implementation and observed results
 
-`src/splits.py` defines the UTC cutoffs and exposes `phase_ratings(ratings, phase)`. It returns a history frame with timestamps strictly before the recommendation date and an outcome frame within the phase's scoring window. The counts below describe those raw temporal partitions before eligibility and candidate filters.
+`src/data/splits.py` defines the UTC cutoffs and exposes `phase_ratings(ratings, phase)`. It returns a history frame with timestamps strictly before the recommendation date and an outcome frame within the phase's scoring window. The counts below describe those raw temporal partitions before eligibility and candidate filters.
 
 | Phase | History rows | Outcome rows | Timestamp checks |
 |---|---:|---:|---|
@@ -28,14 +28,14 @@ Both phases passed the row-count and timestamp assertions in the local PowerShel
 
 ## Reproduce the checks
 
-From the `StatisticalLearningProj` root in PowerShell, use the project virtual environment with dependencies installed from `requirements.txt`. The command requires `src/ratings.py`, `src/splits.py` with `phase_ratings`, and the extracted MovieLens 25M file at `data/raw/ml-25m/ratings.csv`.
+From the `StatisticalLearningProj` root in PowerShell, use the project virtual environment with dependencies installed from `requirements.txt`. The command requires `src/data/ratings.py`, `src/data/splits.py` with `phase_ratings`, and the extracted MovieLens 25M file at `data/raw/ml-25m/ratings.csv`.
 
 ```powershell
 Test-Path .\data\raw\ml-25m\ratings.csv
 
 @'
-from src.ratings import load_ratings
-from src.splits import VALIDATION_START, TEST_START, TEST_END, phase_ratings
+from src.data.ratings import load_ratings
+from src.data.splits import VALIDATION_START, TEST_START, TEST_END, phase_ratings
 
 ratings = load_ratings()
 checks = (

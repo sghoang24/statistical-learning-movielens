@@ -13,7 +13,7 @@ All figures come from the saved files in `outputs/final_test/`. Values are round
 | Fitting mode | Fresh fit; no model artifacts reused |
 | Libraries | Python 3.13.2, NumPy 2.5.4, pandas 3.1.1, SciPy 1.18.1 (no recorded difference from validation) |
 
-`python -m src.run_final_test --verify outputs/final_test` reported **"complete; 12 files match their hashes"**: it confirmed all 12 output hashes saved in `run_record.json`. That list does not include `run_record.json` itself or `RUN_STATUS.json`, so `--verify` does not hash-check those two. Their SHA-256 values when this document was written were:
+`python -m src.experiments.run_final_test --verify outputs/final_test` reported **"complete; 12 files match their hashes"**: it confirmed all 12 output hashes saved in `run_record.json`. That list does not include `run_record.json` itself or `RUN_STATUS.json`, so `--verify` does not hash-check those two. Their SHA-256 values when this document was written were:
 
 - `run_record.json`: `e6949ca2b32cb2d0ce239c4be7352d97d5dd793ecb7d21f00546d83a249d769b`
 - `RUN_STATUS.json`: `64ae194304fd1943c3082201507b0be7735a9e722b536938aa73ca673a9bb24b`
@@ -198,7 +198,7 @@ MF remains the frozen comparator, and the weight, settings and margin are unchan
 
 ## 11. Provenance and record notes
 
-- **Code state:** the run started from commit `eb38cd9dcdb23271202549984f5d0aa847ea9c2e` **with uncommitted changes**. `src/model_artifacts.py` and `.vscode/settings.json` were modified, and files including `src/run_final_test.py` were untracked. The run record keeps an LF-normalized SHA-256 for every `src/*.py` file. A later commit would not by itself show a clean-checkout run.
+- **Code state:** the run started from commit `eb38cd9dcdb23271202549984f5d0aa847ea9c2e` **with uncommitted changes**. `src/artifacts/model_artifacts.py` and `.vscode/settings.json` were modified, and files including `src/experiments/run_final_test.py` were untracked. The run record keeps an LF-normalized SHA-256 for every `src/*.py` file. A later commit would not by itself show a clean-checkout run.
 - **Data identity:** raw ratings SHA-256 `9c855257…e385`, pre-2018 history `98aecaf5…f661`, cohort users `d019ad05…f09a`, catalogue IDs `6305a786…b954c`, component grid cache `146bea79…f9f2`. Full values are in `run_record.json`, along with the model-artifact hashes. The models and grid cache are local, Git-ignored files.
 - **Text copied from the frozen draft:** the saved final-test plan still says the test positives file and runner are "not yet implemented". It lists the paired difference **and interval** in the report, but the interval is not in these files. Its refit list names only Item-CF, MF and the fallback; the bias baseline is recorded separately as an addition.
 - **Isolation timestamps:** "models ready" and "test outcomes first loaded" show the same second (17:30:39 UTC). The order comes from the code; timestamps at one-second resolution cannot show it by themselves.

@@ -22,7 +22,7 @@ This record documents local runs in `StatisticalLearningProj`. It supports the p
 
 The run used Python **3.13.2** from the project-local `.venv` on Windows PowerShell. Imports of NumPy, pandas, scikit-learn, Matplotlib, and ipykernel succeeded. Installed dependencies were recorded with `pip freeze` in `requirements.txt`.
 
-`src/ratings.py` resolves `data/raw/ml-25m/ratings.csv` relative to the project root. It reads only the four rating fields, sets explicit numeric types to reduce memory use, and accepts an optional `nrows` argument for smoke checks.
+`src/data/ratings.py` resolves `data/raw/ml-25m/ratings.csv` relative to the project root. It reads only the four rating fields, sets explicit numeric types to reduce memory use, and accepts an optional `nrows` argument for smoke checks.
 
 | Check | Observed result |
 |---|---|
@@ -34,7 +34,7 @@ The run used Python **3.13.2** from the project-local `.venv` on Windows PowerSh
 
 ### Chronological split
 
-`src/splits.py` compares Unix timestamps against UTC boundaries. Each bounded window includes its start and excludes its end.
+`src/data/splits.py` compares Unix timestamps against UTC boundaries. Each bounded window includes its start and excludes its end.
 
 | Partition | UTC window | Observed dates | Rows |
 |---|---|---|---:|
@@ -46,7 +46,7 @@ The split accounted for all rows, with zero outside the windows. The test partit
 
 ### Fixed movie catalogue
 
-`src/catalogue.py` counts pre-2017 rows per movie, retains counts of 10 or more, and sorts by movie ID. The output `data/processed/eligible_movies.csv` contains `movieId` and `pre_2017_rating_count`.
+`src/data/catalogue.py` counts pre-2017 rows per movie, retains counts of 10 or more, and sorts by movie ID. The output `data/processed/eligible_movies.csv` contains `movieId` and `pre_2017_rating_count`.
 
 | Measure | Observed result |
 |---|---:|
@@ -62,7 +62,7 @@ The eligible title count and retention reproduce the earlier feasibility figures
 
 ### 2017 observed positives
 
-`src/validation.py` first forms distinct 2017 user–movie pairs with ratings above 3. It then filters them by the historical user minimum, the fixed catalogue, and an exclusion join against pre-2017 rated pairs. The output `data/processed/validation_positives.csv` contains `userId` and `movieId`, sorted by both fields.
+`src/data/validation.py` first forms distinct 2017 user–movie pairs with ratings above 3. It then filters them by the historical user minimum, the fixed catalogue, and an exclusion join against pre-2017 rated pairs. The output `data/processed/validation_positives.csv` contains `userId` and `movieId`, sorted by both fields.
 
 | Measure | Observed result |
 |---|---:|
@@ -86,10 +86,10 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.catalogue import build_catalogue, pre_2017_movie_counts
-from src.ratings import load_ratings
-from src.splits import split_ratings
-from src.validation import build_validation_positives
+from src.data.catalogue import build_catalogue, pre_2017_movie_counts
+from src.data.ratings import load_ratings
+from src.data.splits import split_ratings
+from src.data.validation import build_validation_positives
 
 print(load_ratings(nrows=5).to_string(index=False))
 ratings = load_ratings()

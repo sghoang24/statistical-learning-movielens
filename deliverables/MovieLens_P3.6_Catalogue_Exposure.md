@@ -52,7 +52,7 @@ Differences are calculated from unrounded values. These are net differences betw
 
 ## Checks
 
-The script recalculates every value with its own formulas (it does not use `src.metrics` or the ranking pipeline).
+The script recalculates every value with its own formulas (it does not use `src.evaluation.metrics` or the ranking pipeline).
 
 - **Against `outputs/final_test/summary_metrics.csv`:** evaluated users, distinct movies and returned slots match exactly. Coverage and less-popular share match within 1e-12. **No mismatches.** Less-popular slot counts and distinct less-popular movies are not stored in that file.
 - **Lists:** for every method, the users match the cohort; each list has at most 10 movies with no repeated movie or rank; every movie is in the catalogue. All methods return 45,350 slots.
@@ -63,8 +63,8 @@ The script recalculates every value with its own formulas (it does not use `src.
 ## Files and reproduction
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.analyze_exposure
+.\.venv\Scripts\python.exe -m src.diagnostics.analyze_exposure
 ```
 
 - **Output:** `outputs/phase3_exposure_summary.csv`, with one row per method and a hybrid − MF row. Shared quantities are blank in the difference row.
-- **Inputs:** from `outputs/final_test/`: `run_record.json`, `summary_metrics.csv`, `per_user_metrics.csv` (user list) and the five `top10_*.csv` files. Also `data/processed/eligible_movies.csv` for the pre-2017 rating counts. That file is not committed; `python -m src.prepare_datasets` regenerates it, and the script stops unless its hash matches the final run's catalogue.
+- **Inputs:** from `outputs/final_test/`: `run_record.json`, `summary_metrics.csv`, `per_user_metrics.csv` (user list) and the five `top10_*.csv` files. Also `data/processed/eligible_movies.csv` for the pre-2017 rating counts. That file is not committed; `python -m src.data.prepare_datasets` regenerates it, and the script stops unless its hash matches the final run's catalogue.

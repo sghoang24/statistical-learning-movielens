@@ -5,7 +5,7 @@
 ## Method
 
 - **Rating pairs:** the exact Phase 2 set of 275,061 observed 2017 ratings by the 4,778 validation users on catalogue movies, including ratings of 3 or below. All pairs lie on the cached P3.1 grid: none has a user or movie outside it, and there are no duplicates. No restricted pair set was needed.
-- **Predictions:** from the cached Item-CF and MF grids. Missing component scores are already filled with the λ = 10/10 bias fallback. The raw scores are blended and then clipped once to [0.5, 5] (`src.hybrid.rating_predictions`). The weight is 1 for Item-CF, 0 for MF and 0.2 for the hybrid.
+- **Predictions:** from the cached Item-CF and MF grids. Missing component scores are already filled with the λ = 10/10 bias fallback. The raw scores are blended and then clipped once to [0.5, 5] (`src.recommenders.hybrid.rating_predictions`). The weight is 1 for Item-CF, 0 for MF and 0.2 for the hybrid.
 - **Item-CF coverage of these pairs:** Item-CF produced its own score for 89,765 pairs (32.63%). The other 185,296 are fallback values.
 - **Ranking:** mean NDCG@10 over the 4,778 users, read from the saved Phase 2 and P3.2 results and not recalculated.
 
@@ -39,13 +39,13 @@ Rank 1 is best: lowest error or highest NDCG@10.
 | w = 1 (Item-CF) | 0 | 0 |
 | w = 0 (MF) | −5.2 × 10⁻¹¹ | −5.0 × 10⁻¹¹ |
 
-The allowed absolute difference is 10⁻⁶. The grid stores `score_candidates` output, while the Phase 2 MF `predict()` computes the factor product row by row in single precision, so tiny rounding differences are expected. Phase 2 saved no per-pair predictions, so this check compares the totals only. `src.check_hybrid` compares individual predictions on synthetic data.
+The allowed absolute difference is 10⁻⁶. The grid stores `score_candidates` output, while the Phase 2 MF `predict()` computes the factor product row by row in single precision, so tiny rounding differences are expected. Phase 2 saved no per-pair predictions, so this check compares the totals only. `src.checks.check_hybrid` compares individual predictions on synthetic data.
 
 ## Files and reproduction
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.check_rating_vs_ranking     # synthetic check
-.\.venv\Scripts\python.exe -m src.analyze_rating_vs_ranking   # needs the local grid cache
+.\.venv\Scripts\python.exe -m src.checks.check_rating_vs_ranking     # synthetic check
+.\.venv\Scripts\python.exe -m src.diagnostics.analyze_rating_vs_ranking   # needs the local grid cache
 ```
 
 - `outputs/phase3_rating_vs_ranking.csv` — the comparison table with ranks.

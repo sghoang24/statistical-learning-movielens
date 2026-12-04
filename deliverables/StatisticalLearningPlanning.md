@@ -154,7 +154,7 @@ MovieLens Project/
 Run the verified preparation command from the project root with the extracted MovieLens 25M data in place.
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.prepare_datasets
+.\.venv\Scripts\python.exe -m src.data.prepare_datasets
 ```
 
 For the independent check, compare the source SHA-256 and six output hashes in the generated manifest with the reference run. Training mappings include movies below the recommendation threshold so their historical ratings can contribute to fitting.
@@ -242,15 +242,15 @@ Full detail is recorded in `deliverables/MovieLens_P2_Standalone_Benchmarks.md`.
 
 | Task | Current state and evidence |
 | ---- | -------------------------- |
-| P2.1 | Locally verified. `src/popularity.py` ranks eligible movies by pre-2017 rating count. Reproduces the P1.5 reference exactly (NDCG@10 0.075212, coverage 287). |
-| P2.2 | Locally verified. `src/bias.py` fits `mu + b_u + b_i` with alternating regularized updates (λ 320/320, ≤20 passes). Validation NDCG@10 0.052504, RMSE 0.8769. |
-| P2.3 | Locally verified after a fix. `src/item_cf.py` now scores each candidate from its own top-K neighbours (the original run read them the other way round). Adjusted-cosine top-3 neighbours with item-mean residual blending: validation NDCG@10 0.059745, coverage 4,627, RMSE 0.8796. 95.1% of the score grid is filled by the bias fallback. |
-| P2.4 | Locally verified. `src/matrix_factorization.py` fits explicit ALS with biases (24 factors, reg 30, ≤20 iterations). Best standalone model: NDCG@10 0.095484, RMSE 0.7991. Convergence evidence (iterations, training RMSE) is computed but not yet saved. |
-| P2.5 | Locally verified. `src/tune_models.py` (base grid) and `src/tune_extension.py` (targeted extensions) select by mean 2017 NDCG@10, coverage as tie-break. Budgets are unequal (bias 7, Item-CF 9, MF 8 settings). Selected: bias λ 320/320, Item-CF top_k 3, MF 24 factors / reg 30, in `outputs/phase2_selected_config_extended.json`. Bias λ=320 and Item-CF k=3 are grid edges. |
-| P2.6 | Locally verified. `src/pipeline.py` scores the full candidate grid, excludes each user's pre-cutoff ratings, and takes top 10 with ascending movieId tie-break. Common to all models. Missing scores use a separate bias fallback (λ 10/10) shared by tuning and the runner. |
-| P2.7 | Locally verified. NDCG@10, Recall@10, coverage, less-popular exposure, RMSE and MAE computed in `src/metrics.py` and written per model. RMSE/MAE use predictions clipped to [0.5, 5]; ranking uses unclipped scores. Independent ranking-metric check passed for all four models using src/check_phase2_metrics.py (tolerance 1e-12). |
+| P2.1 | Locally verified. `src/recommenders/popularity.py` ranks eligible movies by pre-2017 rating count. Reproduces the P1.5 reference exactly (NDCG@10 0.075212, coverage 287). |
+| P2.2 | Locally verified. `src/recommenders/bias.py` fits `mu + b_u + b_i` with alternating regularized updates (λ 320/320, ≤20 passes). Validation NDCG@10 0.052504, RMSE 0.8769. |
+| P2.3 | Locally verified after a fix. `src/recommenders/item_cf.py` now scores each candidate from its own top-K neighbours (the original run read them the other way round). Adjusted-cosine top-3 neighbours with item-mean residual blending: validation NDCG@10 0.059745, coverage 4,627, RMSE 0.8796. 95.1% of the score grid is filled by the bias fallback. |
+| P2.4 | Locally verified. `src/recommenders/matrix_factorization.py` fits explicit ALS with biases (24 factors, reg 30, ≤20 iterations). Best standalone model: NDCG@10 0.095484, RMSE 0.7991. Convergence evidence (iterations, training RMSE) is computed but not yet saved. |
+| P2.5 | Locally verified. `src/experiments/tune_models.py` (base grid) and `src/experiments/tune_extension.py` (targeted extensions) select by mean 2017 NDCG@10, coverage as tie-break. Budgets are unequal (bias 7, Item-CF 9, MF 8 settings). Selected: bias λ 320/320, Item-CF top_k 3, MF 24 factors / reg 30, in `outputs/phase2_selected_config_extended.json`. Bias λ=320 and Item-CF k=3 are grid edges. |
+| P2.6 | Locally verified. `src/evaluation/pipeline.py` scores the full candidate grid, excludes each user's pre-cutoff ratings, and takes top 10 with ascending movieId tie-break. Common to all models. Missing scores use a separate bias fallback (λ 10/10) shared by tuning and the runner. |
+| P2.7 | Locally verified. NDCG@10, Recall@10, coverage, less-popular exposure, RMSE and MAE computed in `src/evaluation/metrics.py` and written per model. RMSE/MAE use predictions clipped to [0.5, 5]; ranking uses unclipped scores. Independent ranking-metric check passed for all four models using src/checks/check_phase2_metrics.py (tolerance 1e-12). |
 | P2.8 | Locally verified. Fit time, score time and an RSS reading after scoring (not a per-model peak) recorded in `phase2_validation_summary.csv`; hardware, settings and code version in `phase2_validation_environment.json` (20 CPUs, 16 GB RAM). |
-| P2.9 | Pending. The full validation run (22 November 2026) reproduced the tuning results exactly and local self-checks pass in `src/check_phase2.py`; independent reproduction and teammate review remain to be recorded. |
+| P2.9 | Pending. The full validation run (22 November 2026) reproduced the tuning results exactly and local self-checks pass in `src/checks/check_phase2.py`; independent reproduction and teammate review remain to be recorded. |
 
 ### Phase 2 ranking benchmark
 
@@ -318,7 +318,7 @@ P3.4, P3.5, and P3.7 are if-time diagnostics in the task tracker. The approved e
 
 | Task | Current state and evidence |
 | ---- | -------------------------- |
-| P3.1 | Locally verified. `src/hybrid.py` fills missing component scores with the λ=10/10 fallback, blends raw unclipped scores and ranks through the shared pipeline. The 2017 endpoint check (`outputs/phase3_hybrid_endpoint_check.json`) passed: w=0 and w=1 reproduce the standalone MF and Item-CF grids and top-10 lists exactly, and match the saved Phase 2 lists for all 4,778 users. |
+| P3.1 | Locally verified. `src/recommenders/hybrid.py` fills missing component scores with the λ=10/10 fallback, blends raw unclipped scores and ranks through the shared pipeline. The 2017 endpoint check (`outputs/phase3_hybrid_endpoint_check.json`) passed: w=0 and w=1 reproduce the standalone MF and Item-CF grids and top-10 lists exactly, and match the saved Phase 2 lists for all 4,778 users. |
 | P3.2 | Provisional. The cache-based sweep of w = 0.0–1.0 selected w = 0.2 (NDCG@10 0.098614, +0.003131 over MF; coverage 1,375, +193). Records: `outputs/phase3_weight_sweep.csv` and `outputs/phase3_provisional_selection.json`. |
 | P3.3 | P3.3 draft pending all-member approval. Draft memo and configuration: `deliverables/MovieLens_P3.3_Frozen_Experiment_Draft.md` and `deliverables/phase3_frozen_experiment_draft.json`. Every decision is pending, including P1.6 amendment A1 (clipping and blending rule) and the provisional 0.01 margin. |
 | P3.4–P3.10 | Not started. P3.9 must not begin until P3.3 is approved and P1.9 and P2.9 approvals are recorded. |

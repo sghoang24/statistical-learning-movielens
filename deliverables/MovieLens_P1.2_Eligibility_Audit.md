@@ -45,7 +45,7 @@ From the project root in PowerShell, use the project environment with the depend
 ```powershell
 Test-Path .\data\raw\ml-25m\ratings.csv
 Test-Path .\data\processed\validation_positives.csv
-.\.venv\Scripts\python.exe -m src.audit_eligibility
+.\.venv\Scripts\python.exe -m src.data.audit_eligibility
 ```
 
 Both path checks should return `True`. If the positives file needs regeneration, use the data-preparation record's reproduction command with `min_user_ratings=1` and `positive_threshold=3.0`. Compare the four rows in each printed table with the corresponding results above. The combined script checks that the 10-rating movie row reproduces the existing catalogue and validation counts. The reported tables come from the two local inline runs.

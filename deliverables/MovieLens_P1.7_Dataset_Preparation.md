@@ -13,16 +13,16 @@ Use the extracted MovieLens 25M `ratings.csv` at `data/raw/ml-25m/ratings.csv`. 
 | Final-test training history | All ratings before 1 January 2018, including 2017 | 22,488,700 |
 | Final-test outcomes | Ratings from 1 January 2018 up to 1 January 2020, exclusive. Last observed rating on 21 November 2019. | 2,511,395 |
 
-The raw temporal partitions are available in memory through `phase_ratings` in `src/splits.py`. The preparation command materializes the derived files listed below.
+The raw temporal partitions are available in memory through `phase_ratings` in `src/data/splits.py`. The preparation command materializes the derived files listed below.
 
 The fixed evaluation cohort requires at least one rating before 2017. The fixed recommendation catalogue requires at least 10 pre-2017 ratings per movie. For each recommendation date, exclude movies the user already rated before that date. An eligible observed positive is a distinct eligible user–movie pair with a held-out rating above 3. The saved positives are for 2017 validation. Final-test outcomes remain reserved for the frozen evaluation.
 
 ## Reproduce the outputs
 
-From the project root, use the reviewed `src/prepare_datasets.py` with `src/ratings.py`, `src/splits.py`, `src/catalogue.py`, and `src/validation.py`. Install the project requirements in the local virtual environment and extract the raw dataset to the path above. The command regenerates the files under `data/processed/`.
+From the project root, use the reviewed `src/data/prepare_datasets.py` with `src/data/ratings.py`, `src/data/splits.py`, `src/data/catalogue.py`, and `src/data/validation.py`. Install the project requirements in the local virtual environment and extract the raw dataset to the path above. The command regenerates the files under `data/processed/`.
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.prepare_datasets
+.\.venv\Scripts\python.exe -m src.data.prepare_datasets
 ```
 
 ### Generated files

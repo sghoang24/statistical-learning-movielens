@@ -28,12 +28,12 @@ Movie 20 is rated at the start of validation and is excluded by the final-test d
 
 ## Reproduce the checks
 
-Run from the project root in PowerShell with the dependencies installed in the project virtual environment. The checks use `src/catalogue.py`, `src/splits.py`, and `src/ratings.py`. For the full-data check, extract MovieLens 25M to `data/raw/ml-25m/` and regenerate `eligible_movies.csv` and `validation_positives.csv` under `data/processed/` using the Phase 1 data-preparation record.
+Run from the project root in PowerShell with the dependencies installed in the project virtual environment. The checks use `src/data/catalogue.py`, `src/data/splits.py`, and `src/data/ratings.py`. For the full-data check, extract MovieLens 25M to `data/raw/ml-25m/` and regenerate `eligible_movies.csv` and `validation_positives.csv` under `data/processed/` using the Phase 1 data-preparation record.
 
-Run both checks with the standalone module in `src/check_candidates.py`.
+Run both checks with the standalone module in `src/checks/check_candidates.py`.
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.check_candidates
+.\.venv\Scripts\python.exe -m src.checks.check_candidates
 ```
 
 Expected output from the verified local run:

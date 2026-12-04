@@ -42,14 +42,14 @@ From the project root in PowerShell, with dependencies installed and the fixed c
 
 ```powershell
 Test-Path .\data\processed\eligible_movies.csv
-.\.venv\Scripts\python.exe -m src.audit_popularity
+.\.venv\Scripts\python.exe -m src.data.audit_popularity
 ```
 
 Compare the output to the table above. The input totals should be 17,965 movies and 20,740,259 pre-2017 ratings. Use the Phase 1 data-preparation record to regenerate the CSV if needed.
 
 ## Use and check the module
 
-Save metrics.py as src/metrics.py. The following example checks all six metrics and the popularity classification. Run it from the project root.
+Save metrics.py as src/evaluation/metrics.py. The following example checks all six metrics and the popularity classification. Run it from the project root.
 
 ```powershell
 @'
@@ -57,7 +57,7 @@ from math import isclose
 
 import pandas as pd
 
-from src.metrics import (
+from src.evaluation.metrics import (
     catalogue_coverage_at_10,
     less_popular_exposure_at_10,
     less_popular_movie_ids,
@@ -101,10 +101,10 @@ This experiment measures how well the 10 most frequently rated unseen movies rec
 
 This is an offline benchmark for users with eligible observed positives. An unrated recommendation earns zero observed gain. For a like-for-like comparison, evaluate other models on the same users and candidate sets.
 
-Save the script as `src/run_popularity_validation.py`. From the project root, with the dependencies installed, the raw ratings available, and eligible_movies.csv and validation_positives.csv generated under data/processed/, run:
+Save the script as `src/experiments/run_popularity_validation.py`. From the project root, with the dependencies installed, the raw ratings available, and eligible_movies.csv and validation_positives.csv generated under data/processed/, run:
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.run_popularity_validation
+.\.venv\Scripts\python.exe -m src.experiments.run_popularity_validation
 ```
 
 Observed output from the full 2017 validation run.
@@ -127,7 +127,7 @@ Popularity counts are ranking scores. RMSE and MAE are applicable when a model p
 @'
 import pandas as pd
 
-from src.metrics import mae, rmse
+from src.evaluation.metrics import mae, rmse
 
 pairs = pd.read_csv("outputs/validation_rating_predictions.csv")
 actual = pairs["rating"]

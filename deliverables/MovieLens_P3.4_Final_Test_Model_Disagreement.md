@@ -81,9 +81,9 @@ For MF, this only describes whether Item-CF had its own score for the movies MF 
 ## Files and reproduction
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.check_final_test_diagnostics    # new synthetic checks
-.\.venv\Scripts\python.exe -m src.check_disagreement              # overlap and tied-rank Spearman checks
-.\.venv\Scripts\python.exe -m src.analyze_final_test_disagreement # needs the local final-test artifacts
+.\.venv\Scripts\python.exe -m src.checks.check_final_test_diagnostics    # new synthetic checks
+.\.venv\Scripts\python.exe -m src.checks.check_disagreement              # overlap and tied-rank Spearman checks
+.\.venv\Scripts\python.exe -m src.diagnostics.analyze_final_test_disagreement # needs the local final-test artifacts
 ```
 
 - `outputs/phase3_final_test_disagreement_results.csv` — summary and overlap distributions.

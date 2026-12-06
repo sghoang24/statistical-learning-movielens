@@ -1,0 +1,272 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\title{Does Hybrid Scoring Improve Top-10 Movie Recommendation?\\\large A Temporal Evaluation on MovieLens 25M}
+\author{Nguyen Tuyet Trang (1012624) \and Nguyen Khanh Truong (1012638) \and Nguyen Nho Song Hoang (1012619)}
+\date{Statistical Learning for Data Science \quad Team 3CE}
+\begin{document}
+\maketitle
+\begin{abstract}
+We test whether combining item-based collaborative filtering (Item-CF) and matrix factorization (MF) improves top-10 movie recommendations enough to justify a more complex model. Using MovieLens 25M, we selected the blend and its standalone comparator on 2017 ratings and evaluated both on a 2018--2019 holdout of 4,535 returning users. The selected blend assigned 20\% weight to Item-CF and 80\% to MF. Observed-positive NDCG@10 rose from 0.10512 for MF to 0.10805 for the hybrid, an increase of 0.00293 (paired 95\% bootstrap interval [0.00114, 0.00470]). The interval lay below the practical margin of 0.01. Catalogue coverage increased from 7.04\% to 8.43\%. The hybrid broadened coverage but fell short of the study's target for a meaningful improvement in retrieving recorded positive ratings.
+\end{abstract}
+
+\section{Problem and relevance}
+A movie-discovery service must determine whether combining recommendation models improves the quality of its top-10 recommendations enough to justify the additional computational cost. Item-based collaborative filtering (Item-CF) captures local relationships between movies, whereas matrix factorization (MF) represents users and movies through low-dimensional latent factors. Combining these complementary approaches may improve recommendation ranking and broaden the range of movies recommended across users. However, better rating-prediction accuracy does not necessarily translate into better top-10 ranking performance, so these outcomes must be evaluated separately.
+
+The primary research question is whether a validation-selected Item-CF/MF hybrid provides a \textbf{practically meaningful improvement in observed-positive NDCG@10} over the stronger standalone recommendation model.
+
+For each eligible returning user, we rank ten catalogue movies that are absent from the user's rating history at the recommendation date. The primary outcome is the \textbf{mean user-level difference in observed-positive NDCG@10} between the hybrid and the stronger of Item-CF and MF, as selected using the 2017 validation period. We define a practically meaningful improvement as an absolute increase of at least \textbf{0.01 in NDCG@10}, with this threshold specified before final testing. In addition, catalogue coverage and exposure beyond the most popular titles are evaluated to determine whether hybrid scoring broadens the distribution of recommendations. The evaluation focuses on retrieving recorded favourable ratings among returning users with at least one eligible positive rating in the evaluation period.
+
+\section{Data curation}
+MovieLens 25M is an explicit-feedback dataset released by GroupLens \cite{movielens}. We used its 25,000,095 rating records. The observation unit is one user--movie rating with an anonymized user identifier, a movie identifier, a half-star rating from 0.5 to 5, and a Unix timestamp. The ingestion audit found no missing values in these four fields. Models use rating history only.
+
+We fixed the candidate catalogue to the 17,965 movies with at least ten ratings before 1 January 2017 (UTC). This threshold reduced extreme item sparsity while retaining 99.72\% of pre-2017 ratings, despite excluding 51.92\% of titles rated before the cutoff. A user was eligible for recommendation if they had at least one rating before 1 January 2017, so that every evaluated user had some observed rating history before recommendation. At each recommendation date, movies previously rated by the user were removed from the candidate catalogue, so that evaluation considered only unseen candidate movies. An observed positive was defined as a distinct candidate movie that the user subsequently rated above 3.0 during the evaluation window. Thus, ratings of 4 or 5 were treated as positive outcomes. The evaluation cohorts comprised eligible users with at least one observed positive during the corresponding evaluation period. This yielded 4,778 users and 169,368 positive pairs in validation and 4,535 users and 155,571 positive pairs in final testing.
+
+Ratings are selectively observed. Unrated candidates have unknown relevance and receive no retrieval credit. The historical catalogue threshold restricts inference about sparsely rated or newly released titles, and the user and label criteria restrict inference to returning users with recorded favorable feedback. The observed outcomes provide no direct measure of online satisfaction.
+
+\section{Methods and validation}
+\subsection{Recommendation models}
+\textbf{Popularity} ranks by the historical rating count at the scoring cutoff. \textbf{Regularized bias} predicts $\mu+b_u+b_i$, with a global mean and separately penalized user and movie offsets. The standalone baseline used user and movie penalties of 320.
+
+\textbf{Item-CF} (Item-Collaborative Filtering)  uses adjusted-cosine similarity on user-mean-centred ratings \cite{sarwar}. For each candidate, it retains the three strongest positive-similarity neighbours. It adds to the candidate's historical mean a similarity-weighted average of the user's rating residuals from the means of retained neighbours that the user rated. This assumes that local item similarity carries information about the user's rating for the candidate. With no usable neighbour, the model uses a shared regularized bias fallback with penalties of 10 for users and movies.
+
+\textbf{MF} (Matrix Factorization) assumes low-rank structure in the residual ratings and predicts $\mu+b_u+b_i+p_u^\top q_i$ \cite{koren}. We fit the model by regularized alternating least squares on observed ratings with 24 factors, factor penalty 30, user and movie bias penalties of 10, and seed 0. The shared fallback handles missing or non-finite component scores.
+
+\textbf{Hybrid.} After applying the fallback, we combine raw component scores on the same rating scale as $s_w(u,i)=w\,s_{\mathrm{CF}}(u,i)+(1-w)\,s_{\mathrm{MF}}(u,i)$. All methods rank the same eligible candidates without clipping ranking scores. Exact score ties are broken by ascending movie ID. The hybrid's Item-CF contribution can include the fallback, so the comparison estimates the effect of the implemented blend as a whole.
+
+\subsection{Temporal validation and selection}
+\begin{table}[ht]
+\centering
+\caption{MovieLens 25M rating counts by training, validation, and test period.}
+\label{tab:temporal-split}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Stage & Rating window (UTC) & Raw ratings \\
+\midrule
+Initial fitting             & Before 1 Jan 2017       & 20,798,765 \\
+Model and weight selection  & 1 Jan--31 Dec 2017      &  1,689,935 \\
+Final evaluation            & 1 Jan 2018--31 Dec 2019 &  2,511,395 \\
+\bottomrule
+\end{tabular}
+\end{table}
+We selected standalone settings using mean 2017 NDCG@10. MF outperformed Item-CF on validation (0.09548 versus 0.05975) and became the primary comparator. The blend was selected from interior Item-CF weights $0.1,0.2,\ldots,0.9$ by the same criterion. The endpoints were evaluated as standalone references, and $\mathbf{w=0.2}$ was selected. For final evaluation, we refit the models on all 22,488,700 ratings available before 1 January 2018 using the selected settings and scored once at that cutoff. We kept the pre-2017 catalogue and user eligibility fixed and used the expanded history to mask already-rated movies. The bias and popularity models were reference comparisons.
+
+Figure~\ref{fig:weight-sweep} shows how ranking and coverage varied across the validation grid.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/validation-weight-sweep.png}
+\caption{Hybrid weight selection on 2017 validation ratings. The marked weight
+of 0.2 on Item-CF maximized mean NDCG@10 among the candidate blends. The
+right panel shows catalogue coverage at the same weights.}
+\label{fig:weight-sweep}
+\end{figure}
+
+\subsection{Metrics and uncertainty}
+Let $P_u$ be user $u$'s observed-positive set and $i_{u,j}$ the $j$th recommendation. We compute binary-gain normalized discounted cumulative gain \cite{ndcg} as
+\[
+\mathrm{NDCG@10}_u =
+\frac{\sum_{j=1}^{10}\mathbf{1}\{i_{u,j}\in P_u\}/\log_2(j+1)}
+{\sum_{j=1}^{\min(10,|P_u|)}1/\log_2(j+1)}.
+\]
+Recall@10 is the number of retrieved positives divided by $|P_u|$. Both metrics are averaged equally across evaluated users. Catalogue coverage is the fraction of the fixed catalogue appearing at least once in the top-10 lists. Less-popular exposure is the fraction of returned slots outside the top 3,593 catalogue titles by pre-2017 rating count, with count ties broken by movie ID. RMSE and MAE compare rating predictors on the same 261,708 eligible observed test pairs for evaluated users, including low ratings. For rating error, predictions are clipped to $[0.5,5]$ after any blending.
+
+We computed the mean paired user-level NDCG@10 difference and obtained a two-sided 95\% percentile interval by resampling evaluated users with replacement 10,000 times (seed 42). Resampling preserved pairing and held the fitted models and recommendation lists fixed. A lower bound above 0.01 supported practical improvement, while an upper bound below 0.01 ruled out a gain of that size under the procedure. An interval overlapping 0.01 left the practical decision unresolved. This interval is conditional on the selected models and observed cohort and does not include variability from refitting or model selection.
+
+\section{Results}
+
+Table~\ref{tab:ranking_results} reports ranking and catalogue outcomes for
+4,535 returning users in the 2018--2019 holdout. The validation-selected
+hybrid (0.2 $\times$ Item-CF + 0.8 $\times$ MF) achieved the highest mean
+NDCG@10 and Recall@10. MF ranked second and was the strongest standalone
+method. Table values are rounded; differences reported in the text are
+computed from unrounded values.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Final holdout ranking and catalogue outcomes. NDCG@10 and Recall@10
+are averaged across users. Coverage is the number of distinct movies appearing
+in the top-10 lists, out of the fixed catalogue of 17,965 movies. Less-popular
+exposure is the share of the 45,350 returned slots outside the 3,593 movies
+with the highest pre-2017 rating counts.}
+\label{tab:ranking_results}
+\begin{tabular}{lrrrr}
+\toprule
+Method & NDCG@10 & Recall@10 & Coverage (movies, \%) & Less-popular slots (\%) \\
+\midrule
+Hybrid & 0.1080 & 0.045 & 1,514 (8.4) & 29.6 \\
+MF & 0.1051 & 0.043 & 1,264 (7.0) & 25.7 \\
+Popularity & 0.0839 & 0.029 & 304 (1.7) & $<0.01$ (1 slot) \\
+Item-CF & 0.0598 & 0.025 & 4,684 (26.1) & 19.0 \\
+Bias & 0.0597 & 0.022 & 158 (0.9) & 9.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the primary comparison, mean NDCG@10 was 0.108048 for the hybrid and
+0.105121 for MF, a paired mean difference of 0.002926. A two-sided 95\%
+paired user-level percentile bootstrap interval, based on 10,000 resamples
+with seed 42, was [0.001142, 0.004697]. The interval lies entirely above
+zero and entirely below the prespecified practical margin of 0.01. The data
+therefore support a positive mean gain but rule out, at the 95\% level, a
+gain as large as 0.01: the improvement is not practically meaningful by the
+study's threshold (Figure~\ref{fig:holdout-bootstrap}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/holdout-bootstrap.png}
+\caption{Mean paired difference in observed-positive NDCG@10 (hybrid minus MF)
+across 4,535 returning users in the 2018--2019 holdout. The horizontal interval
+shows the 95\% paired bootstrap interval. The dashed lines mark zero gain and
+the prespecified practical threshold of $+0.01$.}
+\label{fig:holdout-bootstrap}
+\end{figure}
+
+The hybrid increased mean Recall@10 by 0.002635 over MF. Its lists covered
+250 more catalogue movies (1,514 versus 1,264), and its less-popular exposure
+was 3.90 percentage points higher. At least one positive appeared in the
+top 10 for 41.98\% of users under the hybrid and 40.57\% under MF; the
+lists contained 4,181 and 4,052 positive hits, respectively. These
+secondary comparisons are descriptive; uncertainty intervals were not
+calculated for them.
+
+The per-user NDCG@10 difference was positive for 961 users, negative for
+839, and zero for 2,735 (60.3\%). Most ties (2,461) were users with no
+positive in either top-10 list; the remaining 274 had equal, nonzero
+NDCG@10. Thus, the nonzero per-user differences came from 1,800 users.
+The hybrid and MF lists shared an average of 7.51 of 10 movies.
+
+The hybrid's Item-CF component used the bias fallback for 96.49\% of
+eligible user--movie pairs. A direct Item-CF score was present for 53.64\%
+of the hybrid's returned top-10 slots. The results therefore describe the
+implemented hybrid scoring procedure; they do not isolate the contribution
+of Item-CF similarity alone.
+
+Rating-prediction error was calculated on 261,708 eligible observed ratings
+from the evaluated users, including ratings of 3 or below. Lower values
+indicate lower prediction error.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Rating-prediction error on eligible observed test ratings.}
+\label{tab:rating_error}
+\begin{tabular}{lrr}
+\toprule
+Method & RMSE & MAE \\
+\midrule
+Hybrid & 0.800 & 0.589 \\
+MF & 0.801 & 0.590 \\
+Bias & 0.874 & 0.650 \\
+Item-CF & 0.884 & 0.652 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The hybrid had slightly lower RMSE and MAE than MF. Bias also had lower
+rating-prediction error than Item-CF, while Item-CF's mean NDCG@10 was
+marginally higher (0.0598 versus 0.0597); this ranking difference is only
+0.000167, and no uncertainty estimate was calculated for it. In addition,
+63.61\% of Item-CF's rating predictions used the bias fallback, so the
+rating-error comparison between these methods partly reflects the same
+fallback model. These results illustrate that rating-prediction error and
+top-10 ranking measure different outcomes. Popularity is omitted from the
+rating-error table because it produces ranking counts rather than
+star-rating predictions.
+
+The measured time from model fitting through top-10 generation was
+810.92 seconds for the configured hybrid and 462.92 seconds for MF alone.
+The hybrid took 348.01 seconds longer, or about 1.75 times as long, in
+this run. The measurement was made on a machine with 20 logical CPUs and
+15.7 GB of memory. It excludes shared data loading, cohort construction,
+artifact saving, hashing, and metric calculation; it is a single-run
+measurement, not a measure of serving latency or full command runtime.
+
+\section{Discussion}
+
+For a service using our prespecified relevance target, the improvement over
+MF was too small to justify fitting a second model. Even the upper bound
+of the paired interval (0.00470) fell below the target of 0.01 in mean
+NDCG@10, and fitting the hybrid and generating its lists took 1.75 times
+as long as MF alone in the recorded run. Broader catalogue exposure offers
+a separate reason to consider the hybrid. Across the same users and the
+same number of recommendation slots, it returned 250 more distinct titles
+than MF (Table~\ref{tab:ranking_results}). Whether users value this wider
+selection remains an open question.
+
+We proposed the hybrid because similarity between movies could supply
+information beyond MF's latent factors. With at most three neighbours per
+candidate, however, Item-CF often had no neighbour that the user had rated.
+The bias fallback supplied 96.49\% of eligible candidate scores for the
+Item-CF component, yet 53.64\% of the hybrid's returned slots had a direct
+Item-CF score. Similarity scores were therefore much more common among
+the selected titles than across the candidate pool. To isolate their
+contribution, a future evaluation could compare the hybrid with a blend
+of 80\% MF and 20\% of the same bias fallback. Holding the candidates,
+weights and ranking rules fixed would allow the two blends to differ only
+where Item-CF supplies a direct score.
+
+Our conclusion concerns the retrieval of recorded favourable ratings for
+returning users who had at least one eligible positive in the holdout.
+Users chose which movies to rate, so a recommended title could earn no
+retrieval credit even if the user would have enjoyed it. The bootstrap
+also held the fitted models and lists fixed. Repeating the comparison at
+a later cutoff, with both models refitted under the same protocol, would
+show whether the relevance and coverage trade-off persists across periods.
+
+\section{Reproducibility and contributions}
+\label{sec:reproducibility}
+
+The \href{https://github.com/sghoang24/statistical-learning-movielens}{project repository}
+contains the analysis code, model settings and archived holdout results.
+The original run used Python 3.13.2. From the repository root, install the
+dependencies and reproduce the paired interval from the saved user scores:
+\begin{verbatim}
+python -m pip install -r requirements.txt
+python -m analysis.reproduce --archive
+\end{verbatim}
+This workflow checks the archived output hashes and exports the comparison
+figures. To refit the models from the MovieLens 25M ratings, run:
+\begin{verbatim}
+python -m analysis.get_data
+python -m analysis.reproduce --confirm-final-test
+\end{verbatim}
+The download script verifies the ratings file against its recorded SHA-256
+hash. The rebuild checks the prepared data against the reference manifest,
+uses the stored standalone settings, repeats the 2017 hybrid weight sweep
+and evaluates the frozen configuration on the holdout.
+
+The original holdout run used commit \texttt{eb38cd9} with local changes,
+including the final-test runner. The run record preserves source and output
+hashes. An independent reproduction of the full run remains undocumented.
+
+\paragraph{Contributions.}
+Nguyen Tuyet Trang researched related work on recommendation methods and
+evaluation and contributed to the project's checks.
+Nguyen Khanh Truong validated the standalone benchmarks, evaluated hybrid
+weights and analysed the final holdout results.
+Nguyen Nho Song Hoang implemented the standalone recommendation models and
+prepared the final notebook and its figures.
+
+\section{AI-use disclosure}
+We used generative AI to help write Python code for chronological data
+splits and eligibility filters, debug recommender scoring, and implement
+evaluation metrics. OpenAI Codex also helped prepare the reproduction
+scripts and figure exports and recalculate ranking metrics, rating errors
+and the paired bootstrap interval from the archived holdout outputs.
+
+We used Codex to draft and revise parts of this report, including the
+Results, Discussion, and reproducibility and contributions sections.
+We used Claude to review the interpretation of the practical improvement
+threshold and the role of the Item-CF bias fallback. We checked numerical
+claims against the saved experiment outputs and take responsibility for
+the reported results and their interpretation.
+\begin{thebibliography}{9}
+\bibitem{movielens} GroupLens Research. \emph{MovieLens 25M Dataset}. University of Minnesota, 2019. \url{https://grouplens.org/datasets/movielens/25m/}.
+\bibitem{sarwar} B. Sarwar, G. Karypis, J. Konstan, and J. Riedl. Item-based collaborative filtering recommendation algorithms. \emph{Proceedings of WWW}, pp. 285--295, 2001. \href{https://doi.org/10.1145/371920.372071}{doi:10.1145/371920.372071}.
+\bibitem{koren} Y. Koren, R. Bell, and C. Volinsky. Matrix factorization techniques for recommender systems. \emph{Computer}, 42(8), pp. 30--37, 2009. \href{https://doi.org/10.1109/MC.2009.263}{doi:10.1109/MC.2009.263}.
+\bibitem{ndcg} K. J\"arvelin and J. Kek\"al\"ainen. Cumulated gain-based evaluation of IR techniques. \emph{ACM Transactions on Information Systems}, 20(4), pp. 422--446, 2002. \href{https://doi.org/10.1145/582415.582418}{doi:10.1145/582415.582418}.
+\end{thebibliography}
+\end{document}
